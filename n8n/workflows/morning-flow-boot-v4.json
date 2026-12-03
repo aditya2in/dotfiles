@@ -1,0 +1,482 @@
+{
+  "name": "Morning Flow \u2014 Boot v4 (one node per step)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a4b00000-0001-4000-8000-000000000000",
+      "name": "\u25b6 Click to run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-flow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a4b00000-0002-4000-8000-000000000000",
+      "name": "Boot trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -60,
+        520
+      ],
+      "webhookId": "morning-flow"
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
+      },
+      "id": "a4b00000-0003-4000-8000-000000000000",
+      "name": "1 \u00b7 Ask: why did you start",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-check-note.sh\""
+      },
+      "id": "a4b00000-0004-4000-8000-000000000000",
+      "name": "2 \u00b7 Check: note exists?",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        420,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ JSON.parse($json.stdout).daily_note }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a4b00000-0005-4000-8000-000000000000",
+      "name": "3 \u00b7 Note exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-open-note.sh\""
+      },
+      "id": "a4b00000-0006-4000-8000-000000000000",
+      "name": "4 \u00b7 Open existing note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        920,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-gateui.py\""
+      },
+      "id": "a4b00000-0007-4000-8000-000000000000",
+      "name": "5 \u00b7 Stage 0 board",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        920,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ JSON.parse($json.stdout).proceed }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a4b00000-0008-4000-8000-000000000000",
+      "name": "6 \u00b7 Proceeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-goal.sh\""
+      },
+      "id": "a4b00000-0020-4000-8000-000000000000",
+      "name": "7 \u00b7 Ask: today's goal",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" notify"
+      },
+      "id": "a4b00000-0021-4000-8000-000000000000",
+      "name": "8 \u00b7 Announce note missing",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1660,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" create"
+      },
+      "id": "a4b00000-0022-4000-8000-000000000000",
+      "name": "9 \u00b7 Copy 999 template",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" open"
+      },
+      "id": "a4b00000-0023-4000-8000-000000000000",
+      "name": "10 \u00b7 Open the new note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2140,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" log"
+      },
+      "id": "a4b00000-0024-4000-8000-000000000000",
+      "name": "11 \u00b7 Log Stage 1",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" livestate"
+      },
+      "id": "a4b00000-0025-4000-8000-000000000000",
+      "name": "12 \u00b7 Inject livestate links",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2620,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" goal"
+      },
+      "id": "a4b00000-0026-4000-8000-000000000000",
+      "name": "13 \u00b7 Inject goal",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" glance"
+      },
+      "id": "a4b00000-0027-4000-8000-000000000000",
+      "name": "14 \u00b7 Inject glance",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3100,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" snapshot"
+      },
+      "id": "a4b00000-0028-4000-8000-000000000000",
+      "name": "15 \u00b7 Snapshot _Planned",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3340,
+        400
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a4b00000-0040-4000-8000-000000000000",
+      "name": "16 \u00b7 Done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3580,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "\u25b6 Click to run": {
+      "main": [
+        [
+          {
+            "node": "1 \u00b7 Ask: why did you start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Boot trigger": {
+      "main": [
+        [
+          {
+            "node": "1 \u00b7 Ask: why did you start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 \u00b7 Ask: why did you start": {
+      "main": [
+        [
+          {
+            "node": "2 \u00b7 Check: note exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 \u00b7 Check: note exists?": {
+      "main": [
+        [
+          {
+            "node": "3 \u00b7 Note exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 \u00b7 Note exists?": {
+      "main": [
+        [
+          {
+            "node": "4 \u00b7 Open existing note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5 \u00b7 Stage 0 board",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 \u00b7 Open existing note": {
+      "main": [
+        [
+          {
+            "node": "16 \u00b7 Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 \u00b7 Stage 0 board": {
+      "main": [
+        [
+          {
+            "node": "6 \u00b7 Proceeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 \u00b7 Proceeded?": {
+      "main": [
+        [
+          {
+            "node": "7 \u00b7 Ask: today's goal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "7 \u00b7 Ask: today's goal": {
+      "main": [
+        [
+          {
+            "node": "8 \u00b7 Announce note missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8 \u00b7 Announce note missing": {
+      "main": [
+        [
+          {
+            "node": "9 \u00b7 Copy 999 template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9 \u00b7 Copy 999 template": {
+      "main": [
+        [
+          {
+            "node": "10 \u00b7 Open the new note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 \u00b7 Open the new note": {
+      "main": [
+        [
+          {
+            "node": "11 \u00b7 Log Stage 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 \u00b7 Log Stage 1": {
+      "main": [
+        [
+          {
+            "node": "12 \u00b7 Inject livestate links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12 \u00b7 Inject livestate links": {
+      "main": [
+        [
+          {
+            "node": "13 \u00b7 Inject goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 \u00b7 Inject goal": {
+      "main": [
+        [
+          {
+            "node": "14 \u00b7 Inject glance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14 \u00b7 Inject glance": {
+      "main": [
+        [
+          {
+            "node": "15 \u00b7 Snapshot _Planned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15 \u00b7 Snapshot _Planned": {
+      "main": [
+        [
+          {
+            "node": "16 \u00b7 Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "9db5adb5-fa38-4c66-bfef-8587ea62681c",
+  "meta": {
+    "instanceId": "local-test"
+  },
+  "tags": []
+}
