@@ -14,6 +14,19 @@
     },
     {
       "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
+      },
+      "id": "c1a90000-0000-4b00-9000-000000000000",
+      "name": "0 \u00b7 Why did you start?",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
         "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
       },
       "id": "a5c00000-0003-4000-8000-000000000000",
@@ -21,7 +34,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        180,
+        380,
         300
       ]
     },
@@ -34,7 +47,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        340,
+        540,
         300
       ]
     },
@@ -66,7 +79,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        500,
+        700,
         300
       ]
     },
@@ -79,7 +92,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1080,
+        1280,
         430
       ]
     },
@@ -92,7 +105,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1240,
+        1440,
         430
       ]
     },
@@ -105,7 +118,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1400,
+        1600,
         430
       ]
     },
@@ -118,7 +131,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1600,
+        1800,
         300
       ]
     },
@@ -131,7 +144,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1760,
+        1960,
         300
       ]
     },
@@ -144,7 +157,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1920,
+        2120,
         300
       ]
     },
@@ -176,7 +189,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        2080,
+        2280,
         300
       ]
     },
@@ -189,7 +202,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2240,
+        2440,
         180
       ]
     },
@@ -202,7 +215,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2400,
+        2600,
         430
       ]
     },
@@ -215,7 +228,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2560,
+        2760,
         430
       ]
     },
@@ -228,7 +241,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2720,
+        2920,
         430
       ]
     },
@@ -260,7 +273,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        2880,
+        3080,
         430
       ]
     },
@@ -273,7 +286,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3040,
+        3240,
         300
       ]
     },
@@ -286,7 +299,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3200,
+        3400,
         430
       ]
     },
@@ -299,7 +312,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3360,
+        3560,
         430
       ]
     },
@@ -312,7 +325,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3520,
+        3720,
         430
       ]
     },
@@ -325,7 +338,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3700,
+        3900,
         430
       ]
     },
@@ -338,7 +351,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3880,
+        4080,
         430
       ]
     },
@@ -370,7 +383,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        4040,
+        4240,
         430
       ]
     },
@@ -383,7 +396,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4200,
+        4400,
         540
       ]
     },
@@ -396,7 +409,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4200,
+        4400,
         320
       ]
     },
@@ -409,7 +422,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4380,
+        4580,
         430
       ]
     },
@@ -422,7 +435,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4540,
+        4740,
         430
       ]
     },
@@ -433,7 +446,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        4700,
+        4900,
         430
       ]
     },
@@ -446,7 +459,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        760,
+        960,
         300
       ]
     },
@@ -478,7 +491,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        920,
+        1120,
         300
       ]
     },
@@ -500,9 +513,9 @@
     },
     {
       "parameters": {
-        "content": "## \ud83d\udea6 Stage 0 \u2014 Eligibility Gate\nChecks the daily note can be built before touching anything.\n\n- **0.1** Resolve deliverables \u2014 scan hub files for `output_pattern` / `base_file`.\n- **0.2** Status board \u2014 show FOUND / MISSING for each OS; delegate missing ones.\n- **0.3** All gates passed? \u2014 \u2705 continue \u00b7 \u274c stop & delegate.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
+        "content": "## \ud83c\udf05 Stage 0 \u2014 Why + Eligibility Gate\n**0 \u00b7 Why did you start?** \u2014 asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n\nThen the eligibility gate:\n- **0.1** Resolve deliverables \u2014 scan hubs for `output_pattern` / `base_file`.\n- **0.2** Status board \u2014 FOUND/MISSING per OS; delegate missing.\n- **0.3** All gates passed? \u2014 \u2705 continue \u00b7 \u274c stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
         "height": 360,
-        "width": 560,
+        "width": 760,
         "color": 5
       },
       "id": "sticky-stage-0-\u2014-eligibility-gate",
@@ -510,7 +523,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        120,
+        100,
         60
       ]
     },
@@ -526,7 +539,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        700,
+        900,
         60
       ]
     },
@@ -542,7 +555,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1540,
+        1740,
         60
       ]
     },
@@ -558,7 +571,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3640,
+        3840,
         120
       ]
     },
@@ -574,7 +587,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3940,
+        4140,
         120
       ]
     },
@@ -590,7 +603,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4620,
+        4820,
         120
       ]
     }
@@ -600,7 +613,7 @@
       "main": [
         [
           {
-            "node": "0.1 Resolve deliverables (report)",
+            "node": "0 \u00b7 Why did you start?",
             "type": "main",
             "index": 0
           }
@@ -938,6 +951,17 @@
         [
           {
             "node": "2.7 Snapshot _Planned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0 \u00b7 Why did you start?": {
+      "main": [
+        [
+          {
+            "node": "0.1 Resolve deliverables (report)",
             "type": "main",
             "index": 0
           }
