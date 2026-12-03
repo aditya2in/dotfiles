@@ -1,0 +1,153 @@
+{
+  "name": "Morning Flow — Boot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-flow",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d1a00001-0001-4000-8000-000000000001",
+      "name": "Boot trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-40, 340],
+      "webhookId": "morning-flow"
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
+      },
+      "id": "d1a00001-0002-4000-8000-000000000002",
+      "name": "1 · Why did you start",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [200, 340]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-step2.sh\""
+      },
+      "id": "d1a00001-0003-4000-8000-000000000003",
+      "name": "2 · Daily note created?",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ JSON.parse($json.stdout).daily_note }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d1a00001-0004-4000-8000-000000000004",
+      "name": "Note exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 340]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-open-note.sh\""
+      },
+      "id": "d1a00001-0005-4000-8000-000000000005",
+      "name": "Open the note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [940, 200]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\""
+      },
+      "id": "d1a00001-0006-4000-8000-000000000006",
+      "name": "Offer to create it",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [940, 480]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.stdout }}",
+        "options": {}
+      },
+      "id": "d1a00001-0007-4000-8000-000000000007",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1200, 340]
+    }
+  ],
+  "connections": {
+    "Boot trigger": {
+      "main": [
+        [
+          { "node": "1 · Why did you start", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "1 · Why did you start": {
+      "main": [
+        [
+          { "node": "2 · Daily note created?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "2 · Daily note created?": {
+      "main": [
+        [
+          { "node": "Note exists?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Note exists?": {
+      "main": [
+        [
+          { "node": "Open the note", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Offer to create it", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Open the note": {
+      "main": [
+        [
+          { "node": "Respond", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Offer to create it": {
+      "main": [
+        [
+          { "node": "Respond", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "d1a00001-0008-4000-8000-000000000008",
+  "meta": { "instanceId": "local-test" },
+  "tags": []
+}
