@@ -122,7 +122,7 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting web-search)
 
 
 
-export GOOGLE_GENERATIVE_AI_API_KEY="AIzaSyB-p4-hJkbg_2xe6noD-E9w4r5G2RsDQuk"
+export GOOGLE_GENERATIVE_AI_API_KEY="REDACTED-ROTATE-ME"
 
 
 # history setup
