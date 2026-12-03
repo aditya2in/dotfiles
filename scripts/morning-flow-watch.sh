@@ -34,4 +34,18 @@ else
 fi
 
 wait "$CPID"
-echo "flow finished"
+
+# The webhook now ACKs immediately (responseMode: onReceived), so curl returning
+# does NOT mean the flow finished. Poll the execution row until it settles.
+if [ -n "${EXEC:-}" ]; then
+  for _ in $(seq 1 120); do
+    STATE=$(sqlite3 "$DB" "select status from execution_entity where id=$EXEC;" 2>/dev/null)
+    case "$STATE" in
+      success|error|crashed) echo "flow finished: $STATE"; exit 0 ;;
+      *) sleep 2 ;;
+    esac
+  done
+  echo "flow still running after 4 min — execution $EXEC"
+else
+  echo "flow fired (no execution id captured)"
+fi

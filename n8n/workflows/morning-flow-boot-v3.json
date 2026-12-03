@@ -102,51 +102,6 @@
     },
     {
       "parameters": {
-        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
-      },
-      "id": "f3a00001-0007-4000-8000-000000000007",
-      "name": "Stage 0 \u00b7 eligibility gate",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        940,
-        500
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose"
-          },
-          "conditions": [
-            {
-              "id": "c2",
-              "leftValue": "={{ JSON.parse($json.stdout).missing_count }}",
-              "rightValue": 0,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "f3a00001-0008-4000-8000-000000000008",
-      "name": "Anything missing?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [
-        1180,
-        500
-      ]
-    },
-    {
-      "parameters": {
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-gateui.py\""
       },
       "id": "f3a00001-0009-4000-8000-000000000009",
@@ -215,6 +170,19 @@
         2140,
         280
       ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\""
+      },
+      "id": "f3a00001-0014-4000-8000-000000000014",
+      "name": "3 \u00b7 Build the note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2380,
+        280
+      ]
     }
   ],
   "connections": {
@@ -273,36 +241,7 @@
         ],
         [
           {
-            "node": "Stage 0 \u00b7 eligibility gate",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Stage 0 \u00b7 eligibility gate": {
-      "main": [
-        [
-          {
-            "node": "Anything missing?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything missing?": {
-      "main": [
-        [
-          {
             "node": "Stage 0 board (live, tmux)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Today's one-line goal",
             "type": "main",
             "index": 0
           }
@@ -337,6 +276,22 @@
         [
           {
             "node": "Proceeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 \u00b7 Build the note": {
+      "main": [
+        []
+      ]
+    },
+    "Stage 1 \u00b7 create from 999": {
+      "main": [
+        [
+          {
+            "node": "3 \u00b7 Build the note",
             "type": "main",
             "index": 0
           }
