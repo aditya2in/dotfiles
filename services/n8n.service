@@ -18,7 +18,7 @@ Environment=NODES_EXCLUDE=[]
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 Environment=WAYLAND_DISPLAY=wayland-1
-ExecStart=/home/adityaws/.local/share/mise/installs/node/26.14.0/lib/node_modules/n8n/bin/n8n start
+ExecStart=/home/adityaws/.local/share/mise/installs/node/24.23.0/lib/node_modules/n8n/bin/n8n start
 Restart=on-failure
 RestartSec=5
 
