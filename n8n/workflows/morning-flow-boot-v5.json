@@ -500,7 +500,7 @@
         "content": "# \ud83c\udf05 Morning Flow \u2014 Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here as a node/background \u2014 nothing is hidden inside the Python scripts (scripts only perform the file edits).\n\n**The two Phase A questions and what each answer does:**\n| Question | Answer | Effect on the note |\n|---|---|---|\n| **Q1 Maid confirmed?** | \u2705 yes | Rename delegated blocks \u2192 `(Cook Delegated)` |\n| **Q1 Maid confirmed?** | \u274c no | Skip renaming, headings stay normal |\n| **Q2 Wife's routines?** | \u2705 given | Add `## \ud83d\udc69 Wife's Routines` after the Goal |\n| **Q2 Wife's routines?** | \u274c empty | Add nothing |\n| **Q4 Goal?** | any | Inject `## \ud83c\udfaf Goal for Today` (empty \u2192 \u201c\u2014 not set \u2014\u201d) |\n\nGreen paths = the action happens. Red/\u201cfalse\u201d paths = the action is skipped.",
         "height": 340,
         "width": 1100,
-        "color": "#F3F4F6"
+        "color": "#24262B"
       },
       "id": "sticky-title",
       "name": "\ud83d\udccc TITLE",
@@ -516,7 +516,7 @@
         "content": "## \ud83c\udf05 Stage 0 \u2014 Why + Eligibility Gate\n**0 \u00b7 Why did you start?** \u2014 asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n\nThen the eligibility gate:\n- **0.1** Resolve deliverables \u2014 scan hubs for `output_pattern` / `base_file`.\n- **0.2** Status board \u2014 FOUND/MISSING per OS; delegate missing.\n- **0.3** All gates passed? \u2014 \u2705 continue \u00b7 \u274c stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
         "height": 360,
         "width": 760,
-        "color": "#FFF6D6"
+        "color": "#2A281C"
       },
       "id": "sticky-stage-0-\u2014-eligibility-gate",
       "name": "\ud83d\udccc Stage 0 \u2014 Eligibility Gate",
@@ -532,7 +532,7 @@
         "content": "## \ud83d\udcdd Stage 1 \u2014 Init & open the note\n- **1.0** Does the note exist? (idempotency check)\n- **1.0b** Already built? \u2014 \u2705 skip straight to Stage 2 \u00b7 \u274c copy the 999 template\n- **1.1** Copy `999 Master Routine Template.md` \u2192 `Journal_Files/YYYY-MM-DD.md`\n- **1.2** Open the note in Obsidian\n- **1.3** Nudge you to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
         "height": 440,
         "width": 780,
-        "color": "#E7F6EC"
+        "color": "#1D2A22"
       },
       "id": "sticky-stage-1-\u2014-init-&-open",
       "name": "\ud83d\udccc Stage 1 \u2014 Init & Open",
@@ -548,7 +548,7 @@
         "content": "## \ud83d\uddd3\ufe0f Stage 2 \u2014 Schedule the day\n**Phase A \u2014 ask first (no file changes):**\n- **2.1** Phase A questions \u2192 GUI form: Q1 maid (yes/no), Q2 wife\u2019s routines.\n- **2.2** Today\u2019s one-line goal.\n- **2.2b** Read answers \u2192 converts to booleans `q1_yes`, `q2_given`.\n\n**Q1 branch (node 2.2c):**\n- \u2705 **yes** \u2192 **2.3 Rename delegated blocks** \u2192 `(Cook Delegated)`\n- \u274c **no** \u2192 skip renaming, jump to **2.4**\n\n**Phase B \u2014 apply:**\n- **2.4** Remove weekend blocks (weekday)\n- **2.5** Inject livestate deliverable links\n- **2.6** Inject goal \u2192 `## \ud83c\udfaf Goal for Today`\n\n**Q2 branch (node 2.6a):**\n- \u2705 **given** \u2192 **2.6b Wife's routines** \u2192 `## \ud83d\udc69 Wife's Routines`\n- \u274c **empty** \u2192 skip, go to **2.7**\n\n- **2.7** Snapshot `_Planned` \u00b7 **2.8** Today at a Glance \u00b7 **2.9** Self-time report",
         "height": 540,
         "width": 2020,
-        "color": "#E6F0FF"
+        "color": "#1D2433"
       },
       "id": "sticky-stage-2-\u2014-schedule-(phase-a-+-b)",
       "name": "\ud83d\udccc Stage 2 \u2014 Schedule (Phase A + B)",
@@ -564,7 +564,7 @@
         "content": "## \u270b Stage 3 \u2014 Drag & drop check\n**3.1** Diff the note vs `_Planned` so you can see any manual changes.",
         "height": 600,
         "width": 260,
-        "color": "#F1E8FB"
+        "color": "#271D33"
       },
       "id": "sticky-stage-3-\u2014-manual-validation",
       "name": "\ud83d\udccc Stage 3 \u2014 Manual validation",
@@ -580,7 +580,7 @@
         "content": "## \u2705 Stage 4 \u2014 Tasks (Tasks OS)\n- **4.1** Base query for tasks tagged `#todays-task`\n- **4.2** Any scheduled? \u2014 \u2705 **4.4 inject tasks** \u00b7 \u274c **4.3 open Tasks window**",
         "height": 600,
         "width": 640,
-        "color": "#E2F7FB"
+        "color": "#16302F"
       },
       "id": "sticky-stage-4-\u2014-tasks-of-the-day",
       "name": "\ud83d\udccc Stage 4 \u2014 Tasks of the day",
@@ -596,7 +596,7 @@
         "content": "## \ud83c\udf19 Stage 5 \u2014 Weekend & finalise\n- **5.1** Weekend block review (weekends only)\n- **5.2** Finalise `_Planned` snapshot\n- **7.0** Done",
         "height": 600,
         "width": 420,
-        "color": "#FCE9F0"
+        "color": "#331D27"
       },
       "id": "sticky-stage-5-\u2014-weekend-&-finalise",
       "name": "\ud83d\udccc Stage 5 \u2014 Weekend & finalise",
