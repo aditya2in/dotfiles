@@ -62,6 +62,9 @@ o.window({ title = ".*000_SCRATCHPAD_Brain_Dump.*" }, { opacity = "1.0 0.1 overr
 o.window({ class = "org.omarchy.btop", tag = "floating-window" }, { size = { 1050, 700 } })
 o.window({ class = "org.omarchy.nload", tag = "floating-window" }, { size = { 1050, 700 } })
 
+-- Small floating popups for zenity dialogs (Stage 2 Phase A questions, etc.)
+o.window({ class = "zenity" }, { float = true, center = true, size = { 520, 240 } })
+
 -- Gaming Window Rules (Focus lock, true fullscreen, and low-latency tearing)
 o.window("^(witcher3.exe|steam_app_.*|gamescope)$", {
   fullscreen = true,
