@@ -14,23 +14,6 @@
     },
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "morning-flow",
-        "responseMode": "onReceived",
-        "options": {}
-      },
-      "id": "a5c00000-0002-4000-8000-000000000000",
-      "name": "Boot trigger",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        140
-      ],
-      "webhookId": "morning-flow"
-    },
-    {
-      "parameters": {
         "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
       },
       "id": "a5c00000-0003-4000-8000-000000000000",
@@ -614,17 +597,6 @@
   ],
   "connections": {
     "\u25b6 Click to run": {
-      "main": [
-        [
-          {
-            "node": "0.1 Resolve deliverables (report)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Boot trigger": {
       "main": [
         [
           {
