@@ -1,0 +1,18 @@
+[Unit]
+Description=Morning Flow — run the n8n workflow 60s after login, then open its execution view
+After=graphical-session.target n8n.service
+Wants=n8n.service
+
+[Service]
+Type=oneshot
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/bin/bash %h/DOTfiles/scripts/morning-flow-boot.sh 60
+TimeoutStartSec=400
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical-session.target

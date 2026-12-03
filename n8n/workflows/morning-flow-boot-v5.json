@@ -14,6 +14,23 @@
     },
     {
       "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-flow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a5c00000-0002-4b00-9000-000000000002",
+      "name": "Boot trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        140
+      ],
+      "webhookId": "morning-flow"
+    },
+    {
+      "parameters": {
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
       },
       "id": "c1a90000-0000-4b00-9000-000000000000",
@@ -770,6 +787,17 @@
         [
           {
             "node": "0.1 Resolve deliverables (report)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Boot trigger": {
+      "main": [
+        [
+          {
+            "node": "0 \u00b7 Why did you start?",
             "type": "main",
             "index": 0
           }
