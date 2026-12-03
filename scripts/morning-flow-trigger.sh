@@ -6,7 +6,7 @@
 # ends — opening it earlier would steal focus from the zenity prompts.
 set -uo pipefail
 
-WF="HRwc9zfSQEtVlfVt"          # n8n workflow id: "Morning Flow — Boot"
+WF="9hXSxy6oWCl3nT7G"  # Morning Flow — Boot v2 (Stage 0 → Stage 1)
 URL="http://127.0.0.1:5678/webhook/morning-flow"
 DB="$HOME/.n8n/database.sqlite"
 
