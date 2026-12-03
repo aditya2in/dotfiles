@@ -292,19 +292,6 @@
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" snapshot"
-      },
-      "id": "a5c00000-0015-4000-8000-000000000000",
-      "name": "2.7 Snapshot _Planned",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        3400,
-        430
-      ]
-    },
-    {
-      "parameters": {
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" glance"
       },
       "id": "a5c00000-0016-4000-8000-000000000000",
@@ -331,90 +318,6 @@
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.1"
-      },
-      "id": "a5c00000-0018-4000-8000-000000000000",
-      "name": "3.1 Diff vs _Planned",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        3900,
-        430
-      ]
-    },
-    {
-      "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.1"
-      },
-      "id": "a5c00000-0019-4000-8000-000000000000",
-      "name": "4.1 Tasks base query",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        4080,
-        430
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose"
-          },
-          "conditions": [
-            {
-              "id": "c20",
-              "leftValue": "={{ JSON.parse($json.stdout).scheduled_for_today }}",
-              "rightValue": 0,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "a5c00000-0020-4000-8000-000000000000",
-      "name": "4.2 Any tasks scheduled?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [
-        4240,
-        430
-      ]
-    },
-    {
-      "parameters": {
-        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.3"
-      },
-      "id": "a5c00000-0021-4000-8000-000000000000",
-      "name": "4.3 Open Tasks window",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        4400,
-        540
-      ]
-    },
-    {
-      "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.4"
-      },
-      "id": "a5c00000-0022-4000-8000-000000000000",
-      "name": "4.4 Inject tasks into note",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        4400,
-        320
-      ]
-    },
-    {
-      "parameters": {
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.1"
       },
       "id": "a5c00000-0023-4000-8000-000000000000",
@@ -428,22 +331,11 @@
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.2"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 7.0"
       },
-      "id": "a5c00000-0024-4000-8000-000000000000",
-      "name": "5.2 Finalise _Planned",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [
-        4740,
-        430
-      ]
-    },
-    {
-      "parameters": {},
       "id": "a5c00000-0025-4000-8000-000000000000",
       "name": "7.0 Done",
-      "type": "n8n-nodes-base.noOp",
+      "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
         4900,
@@ -497,7 +389,7 @@
     },
     {
       "parameters": {
-        "content": "# \ud83c\udf05 Morning Flow \u2014 Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here as a node/background \u2014 nothing is hidden inside the Python scripts (scripts only perform the file edits).\n\n**The two Phase A questions and what each answer does:**\n| Question | Answer | Effect on the note |\n|---|---|---|\n| **Q1 Maid confirmed?** | \u2705 yes | Rename delegated blocks \u2192 `(Cook Delegated)` |\n| **Q1 Maid confirmed?** | \u274c no | Skip renaming, headings stay normal |\n| **Q2 Wife's routines?** | \u2705 given | Add `## \ud83d\udc69 Wife's Routines` after the Goal |\n| **Q2 Wife's routines?** | \u274c empty | Add nothing |\n| **Q4 Goal?** | any | Inject `## \ud83c\udfaf Goal for Today` (empty \u2192 \u201c\u2014 not set \u2014\u201d) |\n\nGreen paths = the action happens. Red/\u201cfalse\u201d paths = the action is skipped.",
+        "content": "# \ud83c\udf05 Morning Flow \u2014 Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here \u2014 nothing is hidden inside the Python scripts.\n\n**Phase A questions \u2192 note effect:**\n| Question | Answer | Effect |\n|---|---|---|\n| **Q1 Maid (checkbox)** | \u2705 ticked | delegated blocks \u2192 `(Cook Delegated)` |\n| **Q1 Maid (checkbox)** | \u2b1c unticked | headings stay normal |\n| **Q2 Wife's routines** | given | add `## \ud83d\udc69 Wife's Routines` after Goal |\n| **Q2 Wife's routines** | empty | add nothing |\n| **Goal** | any | `## \ud83c\udfaf Goal for Today` |\n\n\u2705 ticked/given = the action runs \u00b7 \u2b1c unticked/empty = skipped",
         "height": 340,
         "width": 1100,
         "color": "#24262B"
@@ -561,13 +453,13 @@
     },
     {
       "parameters": {
-        "content": "## \u270b Stage 3 \u2014 Drag & drop check\n**3.1** Diff the note vs `_Planned` so you can see any manual changes.",
+        "content": "## (Stage 3 removed)\nSnapshot/diff removed \u2014 you edit the note directly.",
         "height": 600,
         "width": 260,
         "color": "#271D33"
       },
       "id": "sticky-stage-3-\u2014-manual-validation",
-      "name": "\ud83d\udccc Stage 3 \u2014 Manual validation",
+      "name": "\ud83d\udccc Stage 3 \u2014 removed",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -577,13 +469,13 @@
     },
     {
       "parameters": {
-        "content": "## \u2705 Stage 4 \u2014 Tasks (Tasks OS)\n- **4.1** Base query for tasks tagged `#todays-task`\n- **4.2** Any scheduled? \u2014 \u2705 **4.4 inject tasks** \u00b7 \u274c **4.3 open Tasks window**",
+        "content": "## (Stage 4 removed)\nTasks OS injection removed from this flow.",
         "height": 600,
         "width": 640,
         "color": "#16302F"
       },
       "id": "sticky-stage-4-\u2014-tasks-of-the-day",
-      "name": "\ud83d\udccc Stage 4 \u2014 Tasks of the day",
+      "name": "\ud83d\udccc Stage 4 \u2014 removed",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -593,7 +485,7 @@
     },
     {
       "parameters": {
-        "content": "## \ud83c\udf19 Stage 5 \u2014 Weekend & finalise\n- **5.1** Weekend block review (weekends only)\n- **5.2** Finalise `_Planned` snapshot\n- **7.0** Done",
+        "content": "## \ud83c\udf19 Stage 5 \u2014 Weekend block\n**5.1** checks today's day:\n- Sat/Sun \u2192 **preserve** `## Weekend Routines #liveState/weekend` from the template\n- Mon\u2013Fri \u2192 **remove** that heading and everything under it\n\n**7.0** opens the finished daily note in Obsidian.",
         "height": 600,
         "width": 420,
         "color": "#331D27"
@@ -753,17 +645,6 @@
         ]
       ]
     },
-    "2.7 Snapshot _Planned": {
-      "main": [
-        [
-          {
-            "node": "2.8 Today at a Glance",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "2.8 Today at a Glance": {
       "main": [
         [
@@ -779,68 +660,6 @@
       "main": [
         [
           {
-            "node": "3.1 Diff vs _Planned",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "3.1 Diff vs _Planned": {
-      "main": [
-        [
-          {
-            "node": "4.1 Tasks base query",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "4.1 Tasks base query": {
-      "main": [
-        [
-          {
-            "node": "4.2 Any tasks scheduled?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "4.2 Any tasks scheduled?": {
-      "main": [
-        [
-          {
-            "node": "4.4 Inject tasks into note",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "4.3 Open Tasks window",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "4.4 Inject tasks into note": {
-      "main": [
-        [
-          {
-            "node": "5.1 Weekend block review",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "4.3 Open Tasks window": {
-      "main": [
-        [
-          {
             "node": "5.1 Weekend block review",
             "type": "main",
             "index": 0
@@ -849,17 +668,6 @@
       ]
     },
     "5.1 Weekend block review": {
-      "main": [
-        [
-          {
-            "node": "5.2 Finalise _Planned",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "5.2 Finalise _Planned": {
       "main": [
         [
           {
@@ -903,7 +711,7 @@
       "main": [
         [
           {
-            "node": "2.7 Snapshot _Planned",
+            "node": "2.8 Today at a Glance",
             "type": "main",
             "index": 0
           }
@@ -950,7 +758,7 @@
         ],
         [
           {
-            "node": "2.7 Snapshot _Planned",
+            "node": "2.8 Today at a Glance",
             "type": "main",
             "index": 0
           }
