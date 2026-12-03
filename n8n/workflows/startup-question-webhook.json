@@ -1,0 +1,73 @@
+{
+  "name": "Startup Question — Why did you turn the machine on?",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "startup-why",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c1a00001-0001-4000-8000-000000000001",
+      "name": "Webhook (boot trigger)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "startup-why"
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
+      },
+      "id": "c1a00001-0002-4000-8000-000000000002",
+      "name": "Ask + Log (shell)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.stdout }}",
+        "options": {}
+      },
+      "id": "c1a00001-0003-4000-8000-000000000003",
+      "name": "Respond (JSON result)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Webhook (boot trigger)": {
+      "main": [
+        [
+          {
+            "node": "Ask + Log (shell)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask + Log (shell)": {
+      "main": [
+        [
+          {
+            "node": "Respond (JSON result)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "c1a00001-0004-4000-8000-000000000004",
+  "meta": {
+    "instanceId": "local-test"
+  },
+  "tags": []
+}

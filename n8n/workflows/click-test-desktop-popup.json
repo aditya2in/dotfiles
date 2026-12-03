@@ -1,0 +1,44 @@
+{
+  "name": "Click Test — Desktop Popup",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b7f1a2c3-0001-4000-8000-000000000001",
+      "name": "When clicking Execute",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "command": "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus notify-send -a n8n -u normal 'How are you?' 'Sent from an n8n click on this desktop. Timestamp: '$(date '+%H:%M:%S')"
+      },
+      "id": "b7f1a2c3-0002-4000-8000-000000000002",
+      "name": "Desktop Popup",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "When clicking Execute": {
+      "main": [
+        [
+          {
+            "node": "Desktop Popup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "b7f1a2c3-0003-4000-8000-000000000003",
+  "meta": {
+    "instanceId": "local-test"
+  },
+  "tags": []
+}

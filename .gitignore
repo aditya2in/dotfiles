@@ -1,3 +1,4 @@
 .DS_Store
 GEMINI CLI/.gemini/oauth_creds.json
 .env
+bshrc/.bash_history

@@ -1,0 +1,17 @@
+[Unit]
+Description=Idea OS: ask why the machine was started, log the answer
+Documentation=file:///home/adityaws/Obsidian/All%20Things/Agents/Idea_OS/IDEA%20OS.md
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/bin/bash "%h/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh" 20
+TimeoutStartSec=300
+
+[Install]
+WantedBy=graphical-session.target

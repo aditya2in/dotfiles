@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily Idea OS ingest (Logseq journals -> Obsidian vault intake)
+
+[Timer]
+# once a day, late enough that the day's Logseq journal exists
+OnCalendar=*-*-* 23:30:00
+# catch up a missed run after the machine was off
+Persistent=true
+AccuracySec=1min
+Unit=ideaos-ingest.service
+
+[Install]
+WantedBy=timers.target

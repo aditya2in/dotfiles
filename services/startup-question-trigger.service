@@ -1,0 +1,17 @@
+[Unit]
+Description=Startup question — poke the n8n webhook once per session
+After=graphical-session.target n8n.service
+Wants=n8n.service
+
+[Service]
+Type=oneshot
+# let the desktop and n8n settle before asking
+ExecStartPre=/usr/bin/sleep 20
+# the workflow blocks until the dialog is answered (180 s) → allow 240 s here
+ExecStart=/usr/bin/curl --silent --show-error --max-time 240 -X POST http://127.0.0.1:5678/webhook/startup-why
+TimeoutStartSec=300
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical-session.target

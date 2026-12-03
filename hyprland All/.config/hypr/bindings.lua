@@ -18,8 +18,18 @@ o.bind("SUPER + Z", "Hyprshot Region", "hyprshot -m region")
 o.bind("SUPER + code:49", "Toggle Obsidian Scratch Pad", "bash /home/adityaws/DOTfiles/scripts/focus_obsidian_scratchpad.sh")
 
 -- 3. Workspace Navigation Overrides
-hl.unbind("SUPER + TAB")
-o.bind("SUPER + TAB", "Toggle previous workspace", hl.dsp.focus({ workspace = "previous" }))
+-- Keep SUPER + TAB bound to previous workspace even after hyprmoncfg-monitors.lua
+-- loads last and calls o.rebind("SUPER + TAB", "Next workspace", ...).
+o.rebind("SUPER + TAB", "Toggle previous workspace", hl.dsp.focus({ workspace = "previous" }))
+do
+  local orig_rebind = o.rebind
+  o.rebind = function(keys, description, dispatcher, options)
+    if keys == "SUPER + TAB" then
+      return orig_rebind(keys, "Toggle previous workspace", hl.dsp.focus({ workspace = "previous" }), options)
+    end
+    return orig_rebind(keys, description, dispatcher, options)
+  end
+end
 hl.unbind("SUPER_L")
 hl.unbind("SUPER_R")
 
@@ -44,3 +54,9 @@ o.bind("F6", "Toggle Smart Pause Override", "/home/adityaws/DOTfiles/scripts/spe
 -- Tier 5: NVIDIA Parakeet 1.1B ASR Streaming Dictation (FastConformer-RNNT)
 o.bind("SHIFT + F9", "Toggle Parakeet Power", "/home/adityaws/DOTfiles/scripts/speech_recognition/parakeet_dictation/toggle_parakeet.sh --power")
 o.bind("F9", "Toggle Parakeet Pause", "/home/adityaws/DOTfiles/scripts/speech_recognition/parakeet_dictation/toggle_parakeet.sh")
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+end

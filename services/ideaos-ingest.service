@@ -1,0 +1,10 @@
+[Unit]
+Description=Ingest new Logseq journals into Idea OS intake (append-only copy)
+Documentation=file:///home/adityaws/Obsidian/All%20Things/Agents/Idea_OS/IDEA%20OS.md
+
+[Service]
+Type=oneshot
+# --all is idempotent: it writes only days missing from intake/ and never overwrites.
+ExecStart=/usr/bin/bash "%h/Obsidian/All Things/Agents/Idea_OS/scripts/ingest.sh" --all
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,26 @@
+[Unit]
+Description=n8n workflow automation (loopback only)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=N8N_HOST=127.0.0.1
+Environment=N8N_LISTEN_ADDRESS=127.0.0.1
+Environment=N8N_PORT=5678
+Environment=N8N_PROTOCOL=http
+Environment=GENERIC_TIMEZONE=Asia/Kolkata
+Environment=TZ=Asia/Kolkata
+Environment=N8N_DIAGNOSTICS_ENABLED=false
+Environment=N8N_VERSION_NOTIFICATIONS_ENABLED=false
+# n8n v2 hides Execute Command by default. Empty exclude list = nothing hidden.
+Environment=NODES_EXCLUDE=[]
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+Environment=WAYLAND_DISPLAY=wayland-1
+ExecStart=/home/adityaws/.local/share/mise/installs/node/26.14.0/lib/node_modules/n8n/bin/n8n start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

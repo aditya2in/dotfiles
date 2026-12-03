@@ -238,7 +238,7 @@ We document to maintain a single, cohesive source of truth for joint engineering
   4. `~/homelab` (**PUBLIC** showcase repo — Kubernetes homelab, infrastructure-as-code)
 * **Branch and Remote Settings:** All repositories use the exact same branch name **`new`** and the remote target **`origin new`** (matching the system shell aliases).
 * **`~/homelab` is PUBLIC — never commit secrets.** Enforced by `~/homelab/.gitignore`. Before every push, the AI MUST confirm no credential material is staged (kubeconfigs, tokens, keys, `.env`, PKI).
-* **Forgotten/excluded repos:** `~/n8n-homelab` is a retired experiment — not part of the compound push (its content was folded into `~/homelab/n8n/`).
+* **Forgotten/excluded repos:** `~/n8n-homelab` is a retired experiment — not part of the compound push. The live n8n project now lives in `~/DOTfiles/n8n/` (workflows, compose, docs) and is versioned by the DOTfiles repo; the runtime state stays in `~/.n8n/` and is NOT versioned.
 
 ## 🗂️ TASKS OS QUERY (Stage 4 — Day Routine OS)
 
