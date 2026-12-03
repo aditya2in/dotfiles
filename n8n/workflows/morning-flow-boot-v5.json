@@ -156,7 +156,7 @@
       "parameters": {
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.2b"
       },
-      "id": "a5c00000-0022-4000-8000-000000000000",
+      "id": "b2000000-0022-4b00-9000-000000000022",
       "name": "2.2b Read answers",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
@@ -188,7 +188,7 @@
         },
         "options": {}
       },
-      "id": "a5c00000-0023-4000-8000-000000000000",
+      "id": "b2000000-0023-4b00-9000-000000000023",
       "name": "2.2c Q1 Maid confirmed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -272,7 +272,7 @@
         },
         "options": {}
       },
-      "id": "a5c00000-0026-4000-8000-000000000000",
+      "id": "b2000000-0026-4b00-9000-000000000026",
       "name": "2.6a Q2 Wife given?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -285,7 +285,7 @@
       "parameters": {
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.6b"
       },
-      "id": "a5c00000-0014-4b00-8000-000000000000",
+      "id": "b2000000-0026-4b00-9000-00000000026b",
       "name": "2.6b Wife's routines",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
