@@ -6,7 +6,7 @@
 # ends — opening it earlier would steal focus from the zenity prompts.
 set -uo pipefail
 
-WF="aIlVQISEV91yBT4i"  # Morning Flow — Boot v4 (one node per step)
+WF="M5Vko9jOqeCGMblO"  # Morning Flow — Boot v5 (full pipeline)
 URL="http://127.0.0.1:5678/webhook/morning-flow"
 DB="$HOME/.n8n/database.sqlite"
 

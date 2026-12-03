@@ -1,0 +1,724 @@
+{
+  "name": "Morning Flow \u2014 Boot v5 (full pipeline, stage-numbered)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a5c00000-0001-4000-8000-000000000000",
+      "name": "\u25b6 Click to run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-flow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a5c00000-0002-4000-8000-000000000000",
+      "name": "Boot trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        140,
+        280
+      ],
+      "webhookId": "morning-flow"
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
+      },
+      "id": "a5c00000-0003-4000-8000-000000000000",
+      "name": "0.1 Resolve deliverables (report)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        280,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-gateui.py\""
+      },
+      "id": "a5c00000-0004-4000-8000-000000000000",
+      "name": "0.2 Status board + delegation",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        420,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c5",
+              "leftValue": "={{ JSON.parse($json.stdout).proceed }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5c00000-0005-4000-8000-000000000000",
+      "name": "0.3 All gates passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        560,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" create"
+      },
+      "id": "a5c00000-0006-4000-8000-000000000000",
+      "name": "1.1 Copy 999 template",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        700,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" open"
+      },
+      "id": "a5c00000-0007-4000-8000-000000000000",
+      "name": "1.2 Open the note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        840,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "notify-send -a \"Morning Flow\" \"Daily note ready\" \"Open the Day Planner panel on the right to see today's schedule.\""
+      },
+      "id": "a5c00000-0008-4000-8000-000000000000",
+      "name": "1.3 Look at the Day Planner",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        980,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.1"
+      },
+      "id": "a5c00000-0009-4000-8000-000000000000",
+      "name": "2.1 Phase A questions",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-goal.sh\""
+      },
+      "id": "a5c00000-0010-4000-8000-000000000000",
+      "name": "2.2 Today's one-line goal",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.3"
+      },
+      "id": "a5c00000-0011-4000-8000-000000000000",
+      "name": "2.3 Rename delegated blocks",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.4"
+      },
+      "id": "a5c00000-0012-4000-8000-000000000000",
+      "name": "2.4 Remove weekend blocks (weekday)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" livestate"
+      },
+      "id": "a5c00000-0013-4000-8000-000000000000",
+      "name": "2.5 Inject livestate links",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" goal"
+      },
+      "id": "a5c00000-0014-4000-8000-000000000000",
+      "name": "2.6 Inject goal",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" snapshot"
+      },
+      "id": "a5c00000-0015-4000-8000-000000000000",
+      "name": "2.7 Snapshot _Planned",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" glance"
+      },
+      "id": "a5c00000-0016-4000-8000-000000000000",
+      "name": "2.8 Today at a Glance",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2100,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.9"
+      },
+      "id": "a5c00000-0017-4000-8000-000000000000",
+      "name": "2.9 Self-time report",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.1"
+      },
+      "id": "a5c00000-0018-4000-8000-000000000000",
+      "name": "3.1 Diff vs _Planned",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2380,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.1"
+      },
+      "id": "a5c00000-0019-4000-8000-000000000000",
+      "name": "4.1 Tasks base query",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2520,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c20",
+              "leftValue": "={{ JSON.parse($json.stdout).scheduled_for_today }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5c00000-0020-4000-8000-000000000000",
+      "name": "4.2 Any tasks scheduled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2660,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.3"
+      },
+      "id": "a5c00000-0021-4000-8000-000000000000",
+      "name": "4.3 Open Tasks window",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.4"
+      },
+      "id": "a5c00000-0022-4000-8000-000000000000",
+      "name": "4.4 Inject tasks into note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2940,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.1"
+      },
+      "id": "a5c00000-0023-4000-8000-000000000000",
+      "name": "5.1 Weekend block review",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3080,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.2"
+      },
+      "id": "a5c00000-0024-4000-8000-000000000000",
+      "name": "5.2 Finalise _Planned",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3220,
+        280
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a5c00000-0025-4000-8000-000000000000",
+      "name": "7.0 Done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3360,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-check-note.sh\""
+      },
+      "id": "a5c00000-0030-4000-8000-000000000000",
+      "name": "1.0 Does the note exist?",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3500,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c30",
+              "leftValue": "={{ JSON.parse($json.stdout).daily_note }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5c00000-0031-4000-8000-000000000000",
+      "name": "1.0b Already built?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3640,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "\u25b6 Click to run": {
+      "main": [
+        [
+          {
+            "node": "0.1 Resolve deliverables (report)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Boot trigger": {
+      "main": [
+        [
+          {
+            "node": "0.1 Resolve deliverables (report)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0.1 Resolve deliverables (report)": {
+      "main": [
+        [
+          {
+            "node": "0.2 Status board + delegation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0.2 Status board + delegation": {
+      "main": [
+        [
+          {
+            "node": "0.3 All gates passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0.3 All gates passed?": {
+      "main": [
+        [
+          {
+            "node": "1.0 Does the note exist?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "1.1 Copy 999 template": {
+      "main": [
+        [
+          {
+            "node": "1.2 Open the note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1.2 Open the note": {
+      "main": [
+        [
+          {
+            "node": "1.3 Look at the Day Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1.3 Look at the Day Planner": {
+      "main": [
+        [
+          {
+            "node": "2.1 Phase A questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.1 Phase A questions": {
+      "main": [
+        [
+          {
+            "node": "2.2 Today's one-line goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.2 Today's one-line goal": {
+      "main": [
+        [
+          {
+            "node": "2.3 Rename delegated blocks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.3 Rename delegated blocks": {
+      "main": [
+        [
+          {
+            "node": "2.4 Remove weekend blocks (weekday)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.4 Remove weekend blocks (weekday)": {
+      "main": [
+        [
+          {
+            "node": "2.5 Inject livestate links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.5 Inject livestate links": {
+      "main": [
+        [
+          {
+            "node": "2.6 Inject goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.6 Inject goal": {
+      "main": [
+        [
+          {
+            "node": "2.7 Snapshot _Planned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.7 Snapshot _Planned": {
+      "main": [
+        [
+          {
+            "node": "2.8 Today at a Glance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.8 Today at a Glance": {
+      "main": [
+        [
+          {
+            "node": "2.9 Self-time report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.9 Self-time report": {
+      "main": [
+        [
+          {
+            "node": "3.1 Diff vs _Planned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.1 Diff vs _Planned": {
+      "main": [
+        [
+          {
+            "node": "4.1 Tasks base query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.1 Tasks base query": {
+      "main": [
+        [
+          {
+            "node": "4.2 Any tasks scheduled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.2 Any tasks scheduled?": {
+      "main": [
+        [
+          {
+            "node": "4.4 Inject tasks into note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4.3 Open Tasks window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.4 Inject tasks into note": {
+      "main": [
+        [
+          {
+            "node": "5.1 Weekend block review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.3 Open Tasks window": {
+      "main": [
+        [
+          {
+            "node": "5.1 Weekend block review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5.1 Weekend block review": {
+      "main": [
+        [
+          {
+            "node": "5.2 Finalise _Planned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5.2 Finalise _Planned": {
+      "main": [
+        [
+          {
+            "node": "7.0 Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1.0 Does the note exist?": {
+      "main": [
+        [
+          {
+            "node": "1.0b Already built?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1.0b Already built?": {
+      "main": [
+        [
+          {
+            "node": "2.1 Phase A questions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "1.1 Copy 999 template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "0643885f-e034-4bd5-b6d1-b11b9f3f6b4b",
+  "meta": {
+    "instanceId": "local-test"
+  },
+  "tags": []
+}
