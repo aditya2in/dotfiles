@@ -1,0 +1,355 @@
+{
+  "name": "Morning Flow \u2014 Boot v3 (click or boot)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f3a00001-0001-4000-8000-000000000001",
+      "name": "\u25b6 Click to run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "morning-flow",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "f3a00001-0002-4000-8000-000000000002",
+      "name": "Boot trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        480
+      ],
+      "webhookId": "morning-flow"
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
+      },
+      "id": "f3a00001-0003-4000-8000-000000000003",
+      "name": "1 \u00b7 Why did you start",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        200,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-check-note.sh\""
+      },
+      "id": "f3a00001-0004-4000-8000-000000000004",
+      "name": "2 \u00b7 Does the note exist? (auto)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        440,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ JSON.parse($json.stdout).daily_note }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3a00001-0005-4000-8000-000000000005",
+      "name": "Note exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-open-note.sh\""
+      },
+      "id": "f3a00001-0006-4000-8000-000000000006",
+      "name": "Open it",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        940,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
+      },
+      "id": "f3a00001-0007-4000-8000-000000000007",
+      "name": "Stage 0 \u00b7 eligibility gate",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        940,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ JSON.parse($json.stdout).missing_count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3a00001-0008-4000-8000-000000000008",
+      "name": "Anything missing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-gateui.py\""
+      },
+      "id": "f3a00001-0009-4000-8000-000000000009",
+      "name": "Stage 0 board (live, tmux)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ JSON.parse($json.stdout).proceed }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3a00001-0010-4000-8000-000000000010",
+      "name": "Proceeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-goal.sh\""
+      },
+      "id": "f3a00001-0011-4000-8000-000000000011",
+      "name": "Today's one-line goal",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\""
+      },
+      "id": "f3a00001-0012-4000-8000-000000000012",
+      "name": "Stage 1 \u00b7 create from 999",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2140,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "\u25b6 Click to run": {
+      "main": [
+        [
+          {
+            "node": "1 \u00b7 Why did you start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Boot trigger": {
+      "main": [
+        [
+          {
+            "node": "1 \u00b7 Why did you start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 \u00b7 Why did you start": {
+      "main": [
+        [
+          {
+            "node": "2 \u00b7 Does the note exist? (auto)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 \u00b7 Does the note exist? (auto)": {
+      "main": [
+        [
+          {
+            "node": "Note exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note exists?": {
+      "main": [
+        [
+          {
+            "node": "Open it",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 0 \u00b7 eligibility gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 0 \u00b7 eligibility gate": {
+      "main": [
+        [
+          {
+            "node": "Anything missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything missing?": {
+      "main": [
+        [
+          {
+            "node": "Stage 0 board (live, tmux)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Today's one-line goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proceeded?": {
+      "main": [
+        [
+          {
+            "node": "Today's one-line goal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Today's one-line goal": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 \u00b7 create from 999",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 0 board (live, tmux)": {
+      "main": [
+        [
+          {
+            "node": "Proceeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "pinData": {},
+  "versionId": "f3a00001-0013-4000-8000-000000000013",
+  "meta": {
+    "instanceId": "local-test"
+  },
+  "tags": []
+}
