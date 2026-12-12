@@ -72,7 +72,9 @@ touch "${MARKER}"              # <- from this instant, dictation writes here onl
 # sits directly below it, same width and left edge, and is PINNED so it renders
 # as an overlay — a fullscreen terminal underneath is never disturbed.
 FONT_SIZE="${IDEA_FONT_SIZE:-22}"
-BOX_W=980; BOX_H=1230; BOX_X=40; BOX_Y=690
+# Bottom = 690 + 1210 = 1900, i.e. a 20 px margin above the panel edge so the
+# window's bottom border is actually visible instead of being cut by the screen.
+BOX_W=980; BOX_H=1210; BOX_X=40; BOX_Y=690
 
 ghostty --title="Idea Capture" --font-size="${FONT_SIZE}" \
         -e "${PY}" "${BOX_PY}" &
