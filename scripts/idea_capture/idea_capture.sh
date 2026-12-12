@@ -24,9 +24,14 @@ PY=/usr/bin/python3
 notify() { notify-send "Idea Capture" "$1" -i "${2:-dialog-information}" -t "${3:-2200}" 2>/dev/null || true; }
 
 kill_box() {
-    local pids
-    pids=$(pgrep -f "idea_capture/box.py" 2>/dev/null || true)
-    [ -n "${pids}" ] && kill ${pids} 2>/dev/null || true
+    # Kill ONLY this session's box (tracked by PID). A pkill by pattern here used
+    # to kill a newer capture window started moments later.
+    local pid
+    pid=$(cat "${STATE}/box.pid" 2>/dev/null || true)
+    if [ -n "${pid}" ]; then
+        kill "${pid}" 2>/dev/null || true
+    fi
+    rm -f "${STATE}/box.pid"
 }
 
 cleanup() { rm -f "${MARKER}" "${COMMIT}" "${BUFFER}" 2>/dev/null || true; }
@@ -63,15 +68,22 @@ kill_box                       # never two boxes
 rm -f "${COMMIT}"
 touch "${MARKER}"              # <- from this instant, dictation writes here only
 
-ghostty --class=idea-capture --title="Idea Capture" \
+# Layout (vertical monitor 1080x1920): scratchpad owns y 40..660, capture box
+# sits directly below it, same width and left edge, and is PINNED so it renders
+# as an overlay — a fullscreen terminal underneath is never disturbed.
+FONT_SIZE="${IDEA_FONT_SIZE:-22}"
+BOX_W=980; BOX_H=700; BOX_X=40; BOX_Y=690
+
+ghostty --title="Idea Capture" --font-size="${FONT_SIZE}" \
         -e "${PY}" "${BOX_PY}" &
 GHOSTTY_PID=$!
+printf '%s\n' "${GHOSTTY_PID}" > "${STATE}/box.pid"
 
-# The float rule fires on open, but a tiled window keeps its tiled geometry, so
-# size/centre are dispatched explicitly once the window actually exists.
+# Geometry cannot come from a window rule here (Hyprland ignores size/move for
+# this terminal), so it is dispatched once the window actually exists.
 arrange_box() {
-    local addr="" i
-    for i in $(seq 1 40); do
+    local addr="" i info floating pinned fsmode
+    for i in $(seq 1 50); do
         addr=$(hyprctl clients -j 2>/dev/null \
                | jq -r '.[] | select(.title == "Idea Capture") | .address' 2>/dev/null \
                | head -n 1)
@@ -79,10 +91,25 @@ arrange_box() {
         sleep 0.1
     done
     [ -z "${addr}" ] || [ "${addr}" = "null" ] && return 0
-    hyprctl dispatch setfloating "address:${addr}" >/dev/null 2>&1 || true
-    hyprctl dispatch resizewindowpixel "exact 900 380,address:${addr}" >/dev/null 2>&1 || true
-    hyprctl dispatch centerwindow "address:${addr}" >/dev/null 2>&1 || true
-    hyprctl dispatch focuswindow "address:${addr}" >/dev/null 2>&1 || true
+
+    info=$(hyprctl clients -j 2>/dev/null | jq -c --arg a "${addr}" '.[] | select(.address == $a)')
+    floating=$(printf '%s' "${info}" | jq -r '.floating // false')
+    pinned=$(printf '%s' "${info}" | jq -r '.pinned // false')
+    fsmode=$(printf '%s' "${info}" | jq -r '.fullscreen // 0')
+
+    # Hyprland refuses resize/move/pin while the window is fullscreen.
+    if [ "${fsmode}" != "0" ]; then
+        hyprctl dispatch "hl.dsp.window.fullscreen({ window = 'address:${addr}', state = 0 })" >/dev/null 2>&1
+        sleep 0.2
+    fi
+
+    # float/pin are TOGGLES — only call them when the state is wrong.
+    [ "${floating}" = "true" ] || hyprctl dispatch "hl.dsp.window.float({ window = 'address:${addr}' })" >/dev/null 2>&1
+    sleep 0.1
+    hyprctl dispatch "hl.dsp.window.resize({ window = 'address:${addr}', x = ${BOX_W}, y = ${BOX_H} })" >/dev/null 2>&1
+    hyprctl dispatch "hl.dsp.window.move({ window = 'address:${addr}', x = ${BOX_X}, y = ${BOX_Y} })" >/dev/null 2>&1
+    [ "${pinned}" = "true" ] || hyprctl dispatch "hl.dsp.window.pin({ window = 'address:${addr}' })" >/dev/null 2>&1
+    hyprctl dispatch "hl.dsp.focus({ window = 'address:${addr}' })" >/dev/null 2>&1
 }
 arrange_box &
 

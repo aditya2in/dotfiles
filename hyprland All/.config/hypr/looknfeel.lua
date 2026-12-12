@@ -106,4 +106,6 @@ o.window({ title = ".*Witcher 3.*" }, {
 hl.window_rule({
   match = { title = "^(Idea Capture)$" },
   float = true,
+  fullscreen = 0,   -- must open NON-fullscreen, otherwise it takes over the
+                    -- workspace and drops the terminal out of fullscreen
 })

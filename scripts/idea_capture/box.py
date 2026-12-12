@@ -39,23 +39,23 @@ def read_buffer() -> str:
 
 
 def draw(text: str) -> None:
-    cols, _rows = shutil.get_terminal_size((80, 24))
-    # The capture window opens monitor-sized (Hyprland ignores the size rule for
-    # this app), so the content is padded into a readable centred column instead.
-    pad = " " * max(2, min(8, (cols - 90) // 2))
-    width = max(40, min(cols - len(pad) - 2, 90))
-    out = [
-        CLEAR,
-        f"{pad}{BOLD}💡  INSTANT IDEA{RESET}   {DIM}{datetime.now().strftime('%Y-%m-%d %H:%M')}{RESET}\n",
-        f"{pad}{DIM}speak now · Enter / F2 = save · Esc / Shift+F2 = discard{RESET}\n",
-        f"{pad}" + "─" * width + "\n\n",
-    ]
-    if text.strip():
-        out.append(textwrap.fill(" ".join(text.split()), width=width,
-                                 initial_indent=pad, subsequent_indent=pad))
-        out.append("\n" + pad + "█\n")
+    cols, rows = shutil.get_terminal_size((80, 24))
+    # At font-size 22 this window is only ~60 columns wide, so never assume 80:
+    # everything is laid out to the REAL width (minus a 2-column margin).
+    width = max(20, cols - 4)
+    out = [CLEAR]
+    out.append(f"{BOLD}💡 INSTANT IDEA{RESET}  {DIM}{datetime.now().strftime('%H:%M')}{RESET}\n")
+    hint = "Enter / F2 = save    Esc = discard"
+    out.append(f"{DIM}{hint[:width]}{RESET}\n")
+    out.append("─" * width + "\n\n")
+
+    body = " ".join(text.split())
+    if body:
+        out.append(textwrap.fill(body, width=width, break_long_words=False))
+        out.append("\n\n█")
     else:
-        out.append(f"{pad}{DIM}🎙  listening…{RESET}\n")
+        out.append(f"{DIM}🎙  listening…{RESET}")
+
     sys.stdout.write("".join(out))
     sys.stdout.flush()
 
@@ -65,6 +65,12 @@ def main() -> int:
     old = termios.tcgetattr(fd)
     try:
         tty.setraw(fd)
+        # Raw mode also disables output post-processing, so "\n" only moves down
+        # and never returns to column 0 — text then crawls to the right edge and
+        # wraps raggedly. Keep input raw but restore ONLCR for our own output.
+        attrs = termios.tcgetattr(fd)
+        attrs[1] |= termios.OPOST | termios.ONLCR
+        termios.tcsetattr(fd, termios.TCSADRAIN, attrs)
         last = None
         draw(read_buffer())
         while True:
