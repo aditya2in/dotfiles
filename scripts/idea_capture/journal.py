@@ -53,9 +53,17 @@ def journal_path(when: float) -> Path:
 
 
 def render(text: str) -> str:
-    """One capture = one bullet. Newlines collapse, whitespace normalised."""
+    """One capture = one fenced block.
+
+    Three hyphens before and after mark the boundaries of a single F2 capture — in
+    Obsidian/Logseq they render as a horizontal rule, so a day reads as clearly
+    separated moments instead of one long list.
+
+    The leading newline matters: a file whose FIRST line is `---` would be read as
+    YAML frontmatter by Obsidian, so a capture never starts at column 0 line 1.
+    """
     flat = " ".join(text.split())
-    return f"- {flat}\n"
+    return f"---\n\n- {flat}\n\n---\n"
 
 
 def append_now(text: str, when: float) -> bool:
@@ -66,8 +74,15 @@ def append_now(text: str, when: float) -> bool:
     if block in existing:            # idempotent: never double-write
         log("skip duplicate")
         return True
-    body = existing.rstrip("\n")
-    body = (body + "\n\n" if body else "") + block
+    if not existing.strip():
+        # Never let `---` be line 1: Obsidian would read it as YAML frontmatter.
+        body = "\n" + block
+    elif existing.rstrip().endswith("---"):
+        # The previous capture already closed with a rule — reuse it as this one's
+        # opener instead of stacking two rules between captures.
+        body = existing.rstrip("\n") + "\n\n" + block[len("---\n\n"):]
+    else:
+        body = existing.rstrip("\n") + "\n\n" + block
     tmp = target.with_suffix(".md.part")
     tmp.write_text(body)
     os.replace(tmp, target)          # atomic
