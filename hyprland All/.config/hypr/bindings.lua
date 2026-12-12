@@ -15,7 +15,16 @@ o.bind("SUPER + SHIFT + T", "Activity", "uwsm-app -- ghostty --class=org.omarchy
 o.bind("SUPER + Z", "Hyprshot Region", "hyprshot -m region")
 
 -- 2. Scratchpad Window Manager
-o.bind("SUPER + code:49", "Toggle Obsidian Scratch Pad", "bash /home/adityaws/DOTfiles/scripts/focus_obsidian_scratchpad.sh")
+-- 2026-12-12: the "SUPER + N" bind added earlier was NOT requested — removed.
+-- Scratchpad window handling now lives inside the Nemotron engine (F4), which
+-- moves/floats/pins the popout to workspace 1 when it gains focus.
+-- (The old "SUPER + code:49" bind registered an empty key and could never fire.)
+
+-- 2b. Instant Idea Capture (F2). F2 starts/saves.
+-- SHIFT + F2 is deliberately UNBOUND (discard = Esc / Ctrl+C inside the box).
+hl.unbind("F2")
+hl.unbind("SHIFT + F2")
+o.bind("F2", "Instant Idea Capture", "bash /home/adityaws/DOTfiles/scripts/idea_capture/idea_capture.sh")
 
 -- 3. Workspace Navigation Overrides
 -- Keep SUPER + TAB bound to previous workspace even after hyprmoncfg-monitors.lua
@@ -37,9 +46,11 @@ hl.unbind("SUPER_R")
 -- Tier 1: Quick Prompt Submission
 o.bind("F1", "Submit Prompt to Ghostty", "/home/adityaws/DOTfiles/scripts/speech_recognition/submit_to_ghostty.sh")
 
--- Tier 2: VoxType Dictation (Whisper.cpp GGML)
-o.bind("F2", "VoxType Dictation", "/home/adityaws/DOTfiles/scripts/speech_recognition/VoxType/smart_voxtype.sh")
-o.bind("SHIFT + F2", "Toggle VoxType Power", "/home/adityaws/DOTfiles/scripts/speech_recognition/VoxType/smart_voxtype.sh toggle-power")
+-- Tier 2: VoxType Dictation (Whisper.cpp GGML) — RETIRED 2026-12-12
+-- F2 / Shift+F2 now belong to Instant Idea Capture (bindings section 2b).
+-- Kept commented so the command is recoverable if VoxType is ever wanted again.
+-- o.bind("F2", "VoxType Dictation", "/home/adityaws/DOTfiles/scripts/speech_recognition/VoxType/smart_voxtype.sh")
+-- o.bind("SHIFT + F2", "Toggle VoxType Power", "/home/adityaws/DOTfiles/scripts/speech_recognition/VoxType/smart_voxtype.sh toggle-power")
 
 -- Tier 3: NVIDIA Nemotron ASR Real-Time Streaming (0.6B FastConformer-RNNT)
 o.bind("SHIFT + F4", "Toggle Nemotron Power", "/home/adityaws/DOTfiles/scripts/speech_recognition/nemotron_dictation/toggle_nemotron.sh --power")

@@ -12,4 +12,9 @@ o.launch_on_start("obsidian")
 -- AI Dictation Autostart (Nemotron STT - F4)
 o.exec_on_start("sleep 2 && /home/adityaws/DOTfiles/scripts/speech_recognition/nemotron_dictation/toggle_nemotron.sh --start")
 
+-- Scratchpad autostart: opens the Obsidian popout once Obsidian's CLI answers.
+-- The script waits for Obsidian internally, so no fixed sleep is needed here.
+-- Placement (workspace 1, float, 980x620 @ 40,40, no pin) is done by the F4 engine.
+o.exec_on_start("/home/adityaws/DOTfiles/scripts/scratchpad_startup.sh")
+
 

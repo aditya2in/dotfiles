@@ -43,6 +43,7 @@ Item {
   property bool pomodoroIsPaused: false
   property bool pomodoroIsIdle: true
 
+  readonly property string breakChecklistPath: Quickshell.env("HOME") + "/Obsidian/All Things/break_routine.md"
   property var breakTasks: []
   readonly property bool isUltrawideDualPane: (root.width > 2000 && root.pomodoroIsBreak && root.pomodoroIsRunning)
 
@@ -95,10 +96,24 @@ Item {
       // Match unchecked markdown tasks: - [ ] <task>
       var m = line.match(/^-\s*\[\s*\]\s+(.+)/)
       if (m && m[1]) {
-        tasks.push(m[1].trim())
+        tasks.push({ lineIndex: i, text: m[1].trim() })
       }
     }
     breakTasks = tasks
+  }
+
+  function toggleBreakTask(lineIndex) {
+    if (!root.inputEnabled || toggleTaskProc.running || lineIndex < 0) return
+    root.wakeRequested()
+    toggleTaskProc.command = [
+      "python3", "-c",
+      "import re, sys; p, idx = sys.argv[1], int(sys.argv[2]); lines = open(p, encoding='utf-8').readlines()\n" +
+      "if 0 <= idx < len(lines):\n" +
+      "    lines[idx] = re.sub(r'^(\\s*-\\s*\\[)([ xX])(\\]\\s+)', lambda m: m.group(1) + (' ' if m.group(2).lower() == 'x' else 'x') + m.group(3), lines[idx], count=1)\n" +
+      "    open(p, 'w', encoding='utf-8').writelines(lines)",
+      root.breakChecklistPath, String(lineIndex)
+    ]
+    toggleTaskProc.running = true
   }
 
   function updatePomodoroState(raw) {
@@ -166,11 +181,17 @@ Item {
 
   FileView {
     id: breakChecklistFile
-    path: Quickshell.env("HOME") + "/Obsidian/All Things/break_routine.md"
+    path: root.breakChecklistPath
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
     onLoaded: root.parseBreakChecklist(text())
+  }
+
+  Process {
+    id: toggleTaskProc
+    running: false
+    onExited: breakChecklistFile.reload()
   }
 
   Timer {
@@ -333,8 +354,8 @@ Item {
           delegate: Rectangle {
             width: parent.width
             height: Math.max(52, taskTextItem.implicitHeight + 20)
-            color: "#161622"
-            border.color: "#2a2a3e"
+            color: rowMouse.containsMouse ? "#1e2030" : "#161622"
+            border.color: rowMouse.containsMouse ? "#73daca" : "#2a2a3e"
             border.width: 1
             radius: 12
 
@@ -344,7 +365,7 @@ Item {
               spacing: 14
 
               Text {
-                text: "○"
+                text: rowMouse.containsMouse ? "✓" : "○"
                 color: "#73daca"
                 font.family: Style.font.family
                 font.pixelSize: 20
@@ -355,13 +376,21 @@ Item {
               Text {
                 id: taskTextItem
                 width: parent.width - 40
-                text: modelData
+                text: modelData.text
                 color: "#f5f5fa"
                 font.family: Style.font.family
                 font.pixelSize: 17
                 wrapMode: Text.WordWrap
                 anchors.verticalCenter: parent.verticalCenter
               }
+            }
+
+            MouseArea {
+              id: rowMouse
+              anchors.fill: parent
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: root.toggleBreakTask(modelData.lineIndex)
             }
           }
         }

@@ -85,6 +85,14 @@ CONFIG_PATH = os.path.join(os.path.dirname(__file__), "nemotron_config.json")
 PID_FILE = "/tmp/nemotron_dictation.pid"
 PAUSE_FILE = "/tmp/nemotron_paused"
 GLOBAL_OVERRIDE_FILE = "/tmp/nemotron_global_typing_override"
+
+# --- Instant Idea Capture (F2) -------------------------------------------------
+# While CAPTURE_MARKER exists, dictated text is written ONLY to CAPTURE_BUFFER.
+# This branch beats both tmux (K8) and wtype (focused window), so the text cannot
+# leak into Brave/Obsidian/the terminal no matter which window has focus.
+CAPTURE_DIR = os.path.expanduser("~/.local/state/idea-capture")
+CAPTURE_MARKER = os.path.join(CAPTURE_DIR, "active")
+CAPTURE_BUFFER = os.path.join(CAPTURE_DIR, "buffer.log")
 SAMPLE_RATE = 16000
 
 DEFAULT_CONFIG = {
@@ -179,6 +187,108 @@ def pause_watcher():
             last_state = current_state
         time.sleep(0.15)
 
+def log_sp(msg):
+    """Scratchpad log line (stdout goes to the systemd unit / journal)."""
+    print(f"[Scratchpad] {msg}", flush=True)
+
+
+def _hypr_dispatch(expr):
+    """Call a Lua dispatcher through hyprctl.
+
+    Omarchy 4 replaced the classic `hyprctl dispatch <name> <args>` syntax with a
+    Lua shim: `hyprctl dispatch` wraps its argument as `hl.dispatch(<arg>)`. The old
+    classic calls fail with "'hl.dispatch(...)' expected" and — because the previous
+    implementation used capture_output=False — failed SILENTLY. That is why the
+    scratchpad automation appeared to do nothing.
+    """
+    try:
+        return subprocess.run(["hyprctl", "dispatch", expr],
+                              capture_output=True, text=True, timeout=3)
+    except Exception as e:
+        log_sp(f"dispatch failed: {e}")
+        return None
+
+
+# Scratchpad layout: top of the vertical panel (HDMI-A-2 / workspace 1).
+# 980x620 at (40,40) fits the 1080-wide logical width; the old 860@510 overflowed.
+SCRATCHPAD_W, SCRATCHPAD_H = 980, 620
+SCRATCHPAD_X, SCRATCHPAD_Y = 40, 40
+SCRATCHPAD_WS = "1"
+_last_scratchpad_arrange = 0.0
+_last_scratchpad_launch = 0.0
+
+
+def arrange_scratchpad(allowed_titles):
+    """Move/float/size/pin the Obsidian scratchpad the first time it is focused.
+
+    Idempotent by design: once the window is floating it is left alone, so manual
+    moves and resizes by the user are never fought.
+    """
+    global _last_scratchpad_arrange
+    now = time.time()
+    if now - _last_scratchpad_arrange < 2.0:
+        return
+    _last_scratchpad_arrange = now
+
+    try:
+        res = subprocess.run(["hyprctl", "clients", "-j"], capture_output=True, text=True, timeout=3)
+        if res.returncode != 0:
+            return
+        clients = json.loads(res.stdout)
+    except Exception:
+        return
+
+    sp = next((c for c in clients
+               if c.get("class") in ("obsidian", "md.obsidian.Obsidian")
+               and any(t in (c.get("title") or "") for t in allowed_titles)), None)
+    if not sp:
+        return
+
+    addr = sp.get("address")
+    if not addr:
+        return
+
+    if sp.get("fullscreen"):
+        _hypr_dispatch(f"hl.dsp.window.fullscreen({{ window = 'address:{addr}', state = 0 }})")
+        time.sleep(0.15)
+
+    if not sp.get("floating"):
+        _hypr_dispatch(f"hl.dsp.window.float({{ window = 'address:{addr}' }})")
+        _hypr_dispatch(f"hl.dsp.window.move({{ window = 'address:{addr}', workspace = '{SCRATCHPAD_WS}' }})")
+        time.sleep(0.15)
+        _hypr_dispatch(f"hl.dsp.window.resize({{ window = 'address:{addr}', "
+                       f"x = {SCRATCHPAD_W}, y = {SCRATCHPAD_H} }})")
+        _hypr_dispatch(f"hl.dsp.window.move({{ window = 'address:{addr}', "
+                       f"x = {SCRATCHPAD_X}, y = {SCRATCHPAD_Y} }})")
+        log_sp("floated + placed on workspace 1")
+
+    # Deliberately NOT pinned: the panel must exist on workspace 1 (the vertical
+    # monitor) only, so it never covers a video or blocks clicks elsewhere.
+    if sp.get("pinned"):
+        _hypr_dispatch(f"hl.dsp.window.pin({{ window = 'address:{addr}' }})")
+        log_sp("unpinned (workspace 1 only)")
+
+
+def launch_scratchpad(allowed_titles):
+    """Open the scratchpad popout if no window matches. Rate-limited."""
+    global _last_scratchpad_launch
+    now = time.time()
+    if now - _last_scratchpad_launch < 5.0:
+        return
+    _last_scratchpad_launch = now
+    note = ("All Things/Agents/Learning_&_HomeLab_OS/Project_K8s_-_KUBESTRONAUT/"
+            "Tasks_or_Projects_(around_KUBESTRONAUT)/2. Project_kubernetes/"
+            "2. CKAD_Certification_Course_-_Certified_Kubernetes_Application_Developer_Course/"
+            "000_SCRATCHPAD_Brain_Dump")
+    try:
+        subprocess.Popen(["obscli", "eval",
+                          f"code=app.workspace.openLinkText('{note}','','window')"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        log_sp("launched popout")
+    except Exception as e:
+        log_sp(f"launch failed: {e}")
+
+
 def hyprland_event_listener():
     """Listen to Hyprland socket2 for real-time focus changes (to identify Scratchpad)."""
     global is_scratchpad_focused
@@ -220,6 +330,8 @@ def hyprland_event_listener():
                             w_class = data.get("class", "")
                             w_title = data.get("title", "")
                             is_scratchpad_focused = (w_class in ["obsidian", "md.obsidian.Obsidian"] and any(t in w_title for t in allowed_titles))
+                            if is_scratchpad_focused:
+                                arrange_scratchpad(allowed_titles)
                         except Exception:
                             pass
 
@@ -236,6 +348,8 @@ def hyprland_event_listener():
                                     is_scratchpad_focused = any(t in socket_title for t in allowed_titles)
                                 else:
                                     is_scratchpad_focused = False
+                                if is_scratchpad_focused:
+                                    arrange_scratchpad(allowed_titles)
                             except Exception:
                                 pass
         except Exception:
@@ -244,12 +358,23 @@ def hyprland_event_listener():
 def inject_text(text, config):
     """
     Dynamic Target Injection:
+    0. If Instant Idea Capture is active (~/.local/state/idea-capture/active):
+       -> append to the capture buffer ONLY. Highest priority, focus-independent.
     1. If Global Override (/tmp/nemotron_global_typing_override) is active OR Scratchpad is focused:
        -> Type directly into whatever window/cursor is currently active via wtype.
     2. If ghostty_background mode (default):
        -> Send keys directly into Ghostty/Tmux (Session K8) in background.
     3. Fallback -> active window via wtype.
     """
+    # 0. Instant Idea Capture — absolute priority.
+    if os.path.exists(CAPTURE_MARKER):
+        try:
+            with open(CAPTURE_BUFFER, "a", encoding="utf-8") as fh:
+                fh.write(text)
+            return
+        except Exception as e:
+            print(f"[IdeaCapture] buffer write failed: {e}", flush=True)
+
     is_global_override = os.path.exists(GLOBAL_OVERRIDE_FILE)
 
     # 1. Global Focused Window Override (Ctrl + F4) OR Obsidian Scratchpad focused

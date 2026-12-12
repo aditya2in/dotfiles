@@ -39,7 +39,10 @@ WINDOW_ADDRESS="$(find_scratchpad_window)"
 # Auto-spawn if not currently open
 if [[ -z "$WINDOW_ADDRESS" || "$WINDOW_ADDRESS" == "null" ]]; then
   if command -v obscli >/dev/null 2>&1; then
-    obscli eval code="app.workspace.openLinkText('000_SCRATCHPAD_Brain_Dump', '', 'window')" >/dev/null 2>&1 || true
+    # NOTE 2026-12-12: the bare name matched 3 files on disk (the real note + two
+    # attachment duplicates), so Obsidian could open a non-editor attachment.
+    # Pin the full vault path instead.
+    obscli eval code="app.workspace.openLinkText('All Things/Agents/Learning_&_HomeLab_OS/Project_K8s_-_KUBESTRONAUT/Tasks_or_Projects_(around_KUBESTRONAUT)/2. Project_kubernetes/2. CKAD_Certification_Course_-_Certified_Kubernetes_Application_Developer_Course/000_SCRATCHPAD_Brain_Dump', '', 'window')" >/dev/null 2>&1 || true
   fi
 
   for _ in {1..15}; do

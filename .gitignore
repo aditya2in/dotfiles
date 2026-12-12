@@ -6,3 +6,12 @@ bshrc/.bash_history
 # Syncthing local version backups (added 2026-12-12)
 .stversions/
 *.sync-conflict-*
+
+# Python bytecode + local backups (added 2026-12-12)
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+
+# tmux-resurrect churn (regenerated constantly, not meaningful history)
+tmux/.config/tmux/resurrect/

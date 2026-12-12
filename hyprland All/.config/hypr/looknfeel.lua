@@ -55,8 +55,18 @@ o.window("steam", { workspace = "4" })
 o.window("brave-browser", { suppress_event = "maximize" })
 o.window({ class = "brave-browser" }, { fullscreen = 0 })
 
--- Scratchpad Custom Look
-o.window({ title = ".*000_SCRATCHPAD_Brain_Dump.*" }, { opacity = "1.0 0.1 override", fullscreen = 0 })
+-- Scratchpad Custom Look  (2026-12-12: a ghost notebook on workspace 1 —
+-- almost invisible when unfocused so it never competes with a video; fully
+-- opaque the moment you put the cursor in it and start dictating.)
+-- no_blur  : no frosted glass — see straight through to what is behind
+-- hyprbars : suppress Omarchy's title bar only; the BORDER stays (border colour
+--            is what shows the window edges). decorate is left alone on purpose.
+o.window({ title = ".*000_SCRATCHPAD_Brain_Dump.*" }, {
+  opacity = "1.0 0.3 override",
+  fullscreen = 0,
+  no_blur = true,
+  ["hyprbars:no_bar"] = true,
+})
 
 -- Spacious Floating TUI App Sizing
 o.window({ class = "org.omarchy.btop", tag = "floating-window" }, { size = { 1050, 700 } })
@@ -85,3 +95,15 @@ o.window({ title = ".*Witcher 3.*" }, {
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")
 -- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
+
+-- ---------------------------------------------------------------------------
+-- Instant Idea Capture (F2) — floating capture box
+-- NOTE: ghostty 1.4 ignores --class (always com.mitchellh.ghostty), and Hyprland
+-- ignores size/move for this mapped terminal, so this rule only floats it.
+-- 'move = "center"' is INVALID here (vec2 needs two expressions, e.g. "900 380")
+-- and produced the red config-error bar — do not reintroduce it.
+-- ---------------------------------------------------------------------------
+hl.window_rule({
+  match = { title = "^(Idea Capture)$" },
+  float = true,
+})
