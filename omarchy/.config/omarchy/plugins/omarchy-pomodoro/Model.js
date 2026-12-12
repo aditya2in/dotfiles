@@ -125,6 +125,25 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+// Seconds left until an absolute deadline (epoch ms). The deadline is the
+// source of truth so a missed tick (suspend, shell restart, a freeze) can never
+// silently lose time the way `timeLeft -= 1` did.
+function secondsUntil(endsAtMs, nowMs) {
+  var ends = Number(endsAtMs) || 0
+  if (ends <= 0) return 0
+  var now = Number(nowMs) || 0
+  return Math.max(0, Math.round((ends - now) / 1000))
+}
+
+// The shared state file is written by whichever bar instance (one per monitor)
+// currently owns the countdown. A missing/legacy `seq` counts as 0 so files
+// written by an older plugin version still parse.
+function stateSeq(d) {
+  if (!d) return 0
+  var n = Number(d.seq)
+  return isFinite(n) && n > 0 ? Math.floor(n) : 0
+}
+
 function parseDuration(val, defaultVal, min, max) {
   var num = parseInt(val, 10);
   if (isNaN(num)) return defaultVal;
