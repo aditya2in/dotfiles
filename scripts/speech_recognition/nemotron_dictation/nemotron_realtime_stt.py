@@ -262,11 +262,15 @@ def arrange_scratchpad(allowed_titles):
                        f"x = {SCRATCHPAD_X}, y = {SCRATCHPAD_Y} }})")
         log_sp("floated + placed on workspace 1")
 
-    # Deliberately NOT pinned: the panel must exist on workspace 1 (the vertical
-    # monitor) only, so it never covers a video or blocks clicks elsewhere.
-    if sp.get("pinned"):
+    # PINNED on purpose (decided 2026-12-12 after testing):
+    #   * pinned  -> renders ABOVE fullscreen/maximised windows, stays on its own
+    #                monitor, never appears on the ultrawide. Requirement: the panel
+    #                must remain visible when the terminal is fullscreen.
+    #   * unpinned -> hidden by any fullscreen window (tested: fs=1 and fs=2 both).
+    # Pinned windows do follow workspace switches on that monitor; that is accepted.
+    if not sp.get("pinned"):
         _hypr_dispatch(f"hl.dsp.window.pin({{ window = 'address:{addr}' }})")
-        log_sp("unpinned (workspace 1 only)")
+        log_sp("pinned (visible over fullscreen)")
 
 
 def launch_scratchpad(allowed_titles):

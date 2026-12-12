@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# scratchpad-guard — control the scratchpad auto-reopen behaviour.
+#
+#   scratchpad-guard on       enable auto-reopen (default)
+#   scratchpad-guard off      respect a deliberate close; do not reopen
+#   scratchpad-guard status   show current state
+set -uo pipefail
+STATE="${HOME}/.local/state/scratchpad"
+mkdir -p "${STATE}"
+
+case "${1:-status}" in
+    on)
+        rm -f "${STATE}/disabled"
+        echo "scratchpad auto-reopen: ON"
+        ;;
+    off)
+        : > "${STATE}/disabled"
+        echo "scratchpad auto-reopen: OFF (the popout will stay closed)"
+        ;;
+    status)
+        if [ -f "${STATE}/disabled" ]; then
+            echo "scratchpad auto-reopen: OFF"
+        else
+            echo "scratchpad auto-reopen: ON"
+        fi
+        ;;
+    *)
+        echo "usage: scratchpad-guard [on|off|status]" >&2
+        exit 2
+        ;;
+esac

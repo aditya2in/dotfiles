@@ -1,0 +1,13 @@
+[Unit]
+Description=Scratchpad guard — reopen the Obsidian popout when Obsidian gains focus
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/DOTfiles/scripts/scratchpad_guard.py
+# Event-driven listener: blocks on Hyprland's socket2, so idle CPU is 0%.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
