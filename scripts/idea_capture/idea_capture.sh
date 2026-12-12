@@ -72,7 +72,7 @@ touch "${MARKER}"              # <- from this instant, dictation writes here onl
 # sits directly below it, same width and left edge, and is PINNED so it renders
 # as an overlay — a fullscreen terminal underneath is never disturbed.
 FONT_SIZE="${IDEA_FONT_SIZE:-22}"
-BOX_W=980; BOX_H=700; BOX_X=40; BOX_Y=690
+BOX_W=980; BOX_H=1230; BOX_X=40; BOX_Y=690
 
 ghostty --title="Idea Capture" --font-size="${FONT_SIZE}" \
         -e "${PY}" "${BOX_PY}" &
@@ -122,6 +122,18 @@ if [ "${rc}" -eq 0 ]; then
     if [ -n "${text}" ]; then
         if "${PY}" "${JOURNAL_PY}" "${text}"; then
             notify "Idea saved ✅" "emblem-ok"
+            # Show the user WHERE it landed: refresh today's Idea OS intake note
+            # (generated mirror of the Logseq journal) and open it in the MAIN
+            # Obsidian window. Refresh is used so the new bullet is visible; any
+            # tags added by hand to the intake copy would be regenerated away.
+            local today intake ingest
+            today=$(date +%Y_%m_%d)
+            intake="All Things/Agents/Idea_OS/intake/${today}.ideaos.md"
+            ingest="${HOME}/Obsidian/All Things/Agents/Idea_OS/scripts/ingest.sh"
+            if [ -x "${ingest}" ] || [ -f "${ingest}" ]; then
+                bash "${ingest}" --refresh "${today}" >/dev/null 2>&1 || true
+                bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${intake}" >/dev/null 2>&1 || true
+            fi
         else
             notify "Save failed — see ~/.local/state/idea-capture/journal.log" "dialog-error" 4000
         fi
