@@ -54,4 +54,15 @@ if [ -n "${addr}" ] && [ "${addr}" != "null" ]; then
     sleep 0.3
 fi
 
+# If the main Obsidian window is ALREADY showing this note as its active tab,
+# just focus it — opening another tab for the same file is pure noise.
+# The window title tracks the active note ("<note name> - Obsidian - …"), which is
+# reliable, whereas `obscli eval` runs against whichever Obsidian window its IPC
+# happens to attach to (often the scratchpad popout) and cannot be trusted here.
+main_title="$(hyprctl clients -j 2>/dev/null | jq -r --arg a "${addr}" '.[] | select(.address == $a) | .title' 2>/dev/null | head -n 1)"
+note_base="$(basename "${TARGET}" .md)"
+case "${main_title}" in
+    "${note_base} - Obsidian"*) exit 0 ;;
+esac
+
 exec obscli open path="${TARGET}" newtab
