@@ -2,3 +2,7 @@
 GEMINI CLI/.gemini/oauth_creds.json
 .env
 bshrc/.bash_history
+
+# Syncthing local version backups (added 2026-12-12)
+.stversions/
+*.sync-conflict-*

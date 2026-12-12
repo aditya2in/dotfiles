@@ -1,0 +1,11 @@
+[Unit]
+Description=IdeaNode: watch ~/IdeaNode/inbox for new audio
+
+[Path]
+# Any write/rename inside the inbox triggers the transcriber.
+# Syncthing writes a temp file then renames, so PathModified fires on arrival.
+PathModified=%h/IdeaNode/inbox
+Unit=idea-node.service
+
+[Install]
+WantedBy=paths.target

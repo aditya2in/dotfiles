@@ -1,0 +1,18 @@
+[Unit]
+Description=IdeaNode: transcribe audio dropped in ~/IdeaNode/inbox
+# Documentation pointer lives in the runbook (paths contain & and % which systemd
+# mangles as specifiers, so it is not set here).
+After=network.target
+
+[Service]
+Type=oneshot
+# Type=oneshot is the whole point: the process exits when the queue is empty,
+# which releases the ASR model from VRAM. No idle daemon, by design.
+ExecStart=%h/DOTfiles/scripts/idea_node/worker.sh --engine parakeet
+TimeoutStartSec=3600
+Restart=no
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+StandardOutput=journal
+StandardError=journal

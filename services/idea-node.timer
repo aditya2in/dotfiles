@@ -1,0 +1,13 @@
+[Unit]
+Description=IdeaNode: safety-net sweep (catches triggers the path unit missed)
+
+[Timer]
+# If a file lands while the worker is shutting down, or a write happens during a
+# moment the path unit cannot observe, this sweep picks it up. When the queue is
+# empty the service exits in milliseconds without loading a model.
+OnCalendar=*:0/10
+AccuracySec=1min
+Unit=idea-node.service
+
+[Install]
+WantedBy=timers.target
