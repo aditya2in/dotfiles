@@ -122,18 +122,19 @@ if [ "${rc}" -eq 0 ]; then
     if [ -n "${text}" ]; then
         if "${PY}" "${JOURNAL_PY}" "${text}"; then
             notify "Idea saved ✅" "emblem-ok"
-            # Show the user WHERE it landed: refresh today's Idea OS intake note
-            # (generated mirror of the Logseq journal) and open it in the MAIN
-            # Obsidian window. Refresh is used so the new bullet is visible; any
-            # tags added by hand to the intake copy would be regenerated away.
-            local today intake ingest
+            # Show WHERE it landed: the journal itself, which Obsidian reaches
+            # through the vault symlink "ENV3 - Sustain/Logseq" -> ~/Logseq Sync 17Sep2025.
+            # The Idea OS intake mirror is still refreshed (silently) so the
+            # Fitness/Ascent/Idea Bases keep working, but it is never surfaced.
+            local today journal ingest intake
             today=$(date +%Y_%m_%d)
-            intake="All Things/Agents/Idea_OS/intake/${today}.ideaos.md"
+            journal="ENV3 - Sustain/Logseq/journals/${today}.md"
             ingest="${HOME}/Obsidian/All Things/Agents/Idea_OS/scripts/ingest.sh"
-            if [ -x "${ingest}" ] || [ -f "${ingest}" ]; then
+            intake="${HOME}/Obsidian/All Things/Agents/Idea_OS/intake/${today}.ideaos.md"
+            if [ -f "${ingest}" ]; then
                 bash "${ingest}" --refresh "${today}" >/dev/null 2>&1 || true
-                bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${intake}" >/dev/null 2>&1 || true
             fi
+            bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${journal}" >/dev/null 2>&1 || true
         else
             notify "Save failed — see ~/.local/state/idea-capture/journal.log" "dialog-error" 4000
         fi
