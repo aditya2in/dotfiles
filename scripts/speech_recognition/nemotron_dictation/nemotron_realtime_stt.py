@@ -212,7 +212,7 @@ def _hypr_dispatch(expr):
 # Scratchpad layout: top of the vertical panel (HDMI-A-2 / workspace 1).
 # 980x620 at (40,40) fits the 1080-wide logical width; the old 860@510 overflowed.
 SCRATCHPAD_W, SCRATCHPAD_H = 980, 620
-SCRATCHPAD_X, SCRATCHPAD_Y = 40, 40
+SCRATCHPAD_X, SCRATCHPAD_Y = 40, 0    # y=0: sticks to the very top of the panel (2026-12-12)
 SCRATCHPAD_WS = "1"
 _last_scratchpad_arrange = 0.0
 _last_scratchpad_launch = 0.0
