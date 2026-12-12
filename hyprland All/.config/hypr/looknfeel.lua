@@ -62,7 +62,7 @@ o.window({ class = "brave-browser" }, { fullscreen = 0 })
 -- hyprbars : suppress Omarchy's title bar only; the BORDER stays (border colour
 --            is what shows the window edges). decorate is left alone on purpose.
 o.window({ title = ".*000_SCRATCHPAD_Brain_Dump.*" }, {
-  opacity = "1.0 0.1 override",   -- ghost: 10% when unfocused (was 0.3)
+  opacity = "1.0 0.05 override",   -- near-invisible ghost when unfocused
   fullscreen = 0,
   no_blur = true,
   ["hyprbars:no_bar"] = true,
