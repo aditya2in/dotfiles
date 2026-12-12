@@ -66,27 +66,56 @@ def render(text: str) -> str:
     return f"---\n\n- {flat}\n\n---\n"
 
 
+UNORGANIZED = "## #unorganized"
+
+
+def _insert_into_unorganized(existing: str, block: str) -> str:
+    """Put a new capture under `## #unorganized`, creating the heading if absent.
+
+    Rationale: a processed day is organised into `## #OS/...` groups. Anything captured
+    afterwards must NOT be dumped at the bottom of the file where it would look like part
+    of the last group — it goes into an explicit "yet to be organised" section instead.
+    """
+    lines = existing.splitlines()
+    idx = next((i for i, ln in enumerate(lines)
+                if ln.strip().lower() in ("## #unorganized", "## unorganized")), None)
+
+    if idx is None:
+        sep = "" if not existing.strip() else "\n\n---\n"
+        body = block[len("---\n\n"):] if block.startswith("---\n\n") else block
+        return existing.rstrip("\n") + sep + "\n" + UNORGANIZED + "\n\n" + body
+
+    # find the end of that section (next heading or EOF)
+    end = next((i for i in range(idx + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    head = lines[:end]
+    tail = lines[end:]
+    while head and not head[-1].strip():
+        head.pop()
+    # The heading already separates; drop the capture's own opening rule so two
+    # rules never stack, then let its closing rule act as the next separator.
+    body = block[len("---\n\n"):] if block.startswith("---\n\n") else block
+    if head and head[-1].strip() == "---":
+        head.append("")
+    else:
+        head.append("")
+    head.append(body.rstrip("\n"))
+    out = head + ([""] + tail if tail else [""])
+    return "\n".join(out)
+
+
 def append_now(text: str, when: float) -> bool:
     target = journal_path(when)
     target.parent.mkdir(parents=True, exist_ok=True)
     existing = target.read_text() if target.exists() else ""
     block = render(text)
-    if block in existing:            # idempotent: never double-write
+    if block.strip() in existing:          # idempotent: never double-write
         log("skip duplicate")
         return True
-    if not existing.strip():
-        # Never let `---` be line 1: Obsidian would read it as YAML frontmatter.
-        body = "\n" + block
-    elif existing.rstrip().endswith("---"):
-        # The previous capture already closed with a rule — reuse it as this one's
-        # opener instead of stacking two rules between captures.
-        body = existing.rstrip("\n") + "\n\n" + block[len("---\n\n"):]
-    else:
-        body = existing.rstrip("\n") + "\n\n" + block
+    body = _insert_into_unorganized(existing, block)
     tmp = target.with_suffix(".md.part")
-    tmp.write_text(body)
-    os.replace(tmp, target)          # atomic
-    log(f"appended to {target.name}")
+    tmp.write_text(body if body.startswith("\n") else "\n" + body)
+    os.replace(tmp, target)                # atomic
+    log(f"appended under #unorganized in {target.name}")
     return True
 
 
