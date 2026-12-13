@@ -113,7 +113,9 @@ def append_now(text: str, when: float) -> bool:
         return True
     body = _insert_into_unorganized(existing, block)
     tmp = target.with_suffix(".md.part")
-    tmp.write_text(body if body.startswith("\n") else "\n" + body)
+    # Never force a leading newline: it would push YAML frontmatter off line 1 and
+    # Obsidian would stop parsing it entirely (found 2026-12-13).
+    tmp.write_text(body)
     os.replace(tmp, target)                # atomic
     log(f"appended under #unorganized in {target.name}")
     return True

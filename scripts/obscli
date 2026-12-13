@@ -26,11 +26,38 @@ if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -d "$XDG_RUNTIME_DIR/hypr" ]; 
     export HYPRLAND_INSTANCE_SIGNATURE
 fi
 
-# Newest installed Electron (was hardcoded 'electron39' -> broke on upgrade)
-ELECTRON_BIN="$(ls -1 /usr/lib/electron*/electron 2>/dev/null | sort -V | tail -1)"
+# Electron build — MUST match the build that /usr/bin/obsidian actually launches.
+#
+# History:
+#   2026-08-03  hardcoded electron39.
+#   2026-09-17  electron39 removed -> "newest installed" (electron43 at the time).
+#   2026-12-12  DANGEROUS: "newest installed" became electron44 while Obsidian was
+#               still pinned to electron43 by /usr/bin/obsidian. Launching the
+#               asar under a different Electron build does NOT hand off to the
+#               running app — it fights the profile's single-instance lock, and a
+#               burst of such launches killed the live Obsidian (PID 7340, 5h uptime).
+#               Now: read the binary name from /usr/bin/obsidian and use exactly that.
+LAUNCHER="/usr/bin/obsidian"
+ELECTRON_NAME="$(grep -oE '^[[:space:]]*exec[[:space:]]+electron[0-9]+' "$LAUNCHER" 2>/dev/null | awk '{print $2}' | head -1)"
+if [ -n "$ELECTRON_NAME" ] && command -v "$ELECTRON_NAME" >/dev/null 2>&1; then
+    ELECTRON_BIN="$(command -v "$ELECTRON_NAME")"
+else
+    # Fallback: newest installed (may mismatch the running app — warn once)
+    ELECTRON_BIN="$(ls -1 /usr/lib/electron*/electron 2>/dev/null | sort -V | tail -1)"
+    echo "obscli: WARNING — could not read the Electron version from $LAUNCHER; using $ELECTRON_BIN" >&2
+fi
 if [ -z "$ELECTRON_BIN" ] || [ ! -x "$ELECTRON_BIN" ]; then
     echo "obscli: no Electron binary found under /usr/lib/electron*/" >&2
     echo "obscli: install 'electron' or set ELECTRON_BIN manually" >&2
+    exit 1
+fi
+
+# One at a time. Each obscli call spawns a whole Electron process; concurrent
+# calls compete for the Obsidian profile lock. Serialise them.
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/obscli.lock"
+exec 9>"$LOCK"
+if ! flock -w 45 9; then
+    echo "obscli: timed out waiting for another obscli to finish" >&2
     exit 1
 fi
 

@@ -27,11 +27,19 @@ This pops up the native floating graphical password modal on screen so the user 
 
 **Workflow:**
 1. Collect the unique vault-relative paths written this turn.
-2. Open each: `obscli open path="<vault-relative-path>" newtab`
+2. Open each — **ONE CALL AT A TIME, never a shell loop**:
+   ```bash
+   ~/DOTfiles/scripts/obs-open.sh "<vault-relative-path>"
+   ```
+   This helper resolves the **main Obsidian window by window identity** (the tiled window — not the floating scratchpad popout) and focuses it *before* handing the open to Obsidian, so the tab always lands in the workspace. **It never uses a workspace number** — the main window moves between ws 2, ws 3, … and empty workspaces get renumbered.
+   - Debug/inspect which window it will use: `~/DOTfiles/scripts/obs-open.sh --which`
 3. Open the MOST IMPORTANT file LAST so it is the front-most tab.
-4. On failure, retry once; then fall back to the auto-detected Electron:
-   `"$(ls -1 /usr/lib/electron*/electron | sort -V | tail -1)" /usr/lib/obsidian/app.asar open path="<p>"`
-5. On persistent failure, print the paths in the chat report and continue. NEVER block the task.
+4. **BULK-OPENING IS BANNED.** Each `obscli` call spawns a whole Electron process. Concurrent or rapid-fire calls fight Obsidian's profile single-instance lock and can **kill the running app** (this happened on 2026-12-12 — a burst of opens terminated an Obsidian instance with 5h uptime). If more than ~5 files changed, open the 1–2 most important in the main window and **list the rest as paths in the chat report**.
+5. On failure, print the paths in the chat report and continue. NEVER block the task.
+
+**Never do these:**
+- `obscli open path=… newtab` directly for auto-open — it routes to whichever window was focused last (usually the scratchpad popout).
+- Any fallback that launches a **different** Electron build (e.g. `$(ls /usr/lib/electron*/electron | tail -1)`). Obsidian pins its Electron version in `/usr/bin/obsidian` (currently `electron43`); launching the asar under another version does not hand off to the running app — it fights the profile lock and crashes it.
 
 **Autonomy:** The AI MUST NOT ask permission to open files. Opening is read-only and non-destructive, so it is an explicit exception to `## Permission Before Action`.
 
@@ -43,6 +51,7 @@ This pops up the native floating graphical password modal on screen so the user 
 
 **Process Evolution Log:**
 - 2026-09-17 — Rule created. Option A (open all) + `newtab` + global scope. Enabled by the `obscli` electron auto-detect fix.
+- 2026-12-12 — **Rule rewritten after a real incident.** Two failures found: (1) `obscli open` routed tabs into the floating scratchpad popout because Obsidian sends `obsidian://open` to the last-focused window; (2) `obscli` had been auto-picking the *newest* Electron (44) while `/usr/bin/obsidian` pins `electron43`, so each call launched a mismatched Electron that fought the profile lock — a burst of opens killed the live Obsidian with 5h uptime. Fixes: all auto-open now goes through `obs-open.sh` (window-identity resolution, workspace-independent, focus-before-open); `obscli` now reads its Electron version from `/usr/bin/obsidian` and holds a `flock` so calls serialise; bulk-opening banned.
 
 ## 🧭 Operating Rules — Learning & Engagement (2026-09-18)
 

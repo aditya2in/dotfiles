@@ -2,12 +2,29 @@
 # ==============================================================================
 # obs-open.sh — open a vault document in the MAIN Obsidian window.
 #
-# Obsidian routes obsidian://open to whichever Obsidian window was focused last.
-# Once the scratchpad popout exists, new documents were landing inside it. This
-# helper focuses the recorded main window first, so tabs always go where they
-# belong.
+# PROBLEM
+#   Obsidian routes obsidian://open to whichever Obsidian window was focused
+#   last (Electron single-instance hand-off). Once the floating scratchpad
+#   popout exists, new documents land inside it instead of the workspace.
+#   `obscli` itself has no window selector.
 #
-# Usage: obs-open.sh "<vault-relative/path/without .md>"
+# SOLUTION
+#   Identify the main window by a stable *window identity*, then focus it
+#   BEFORE handing the open request to Obsidian, so the tab inherits the right
+#   window. The workspace number is never used — the main window moves between
+#   workspaces (2, 3, …) and empty workspaces get renumbered or removed.
+#
+# IDENTIFIER (in priority order, all workspace-independent)
+#   1. The remembered Hyprland window ADDRESS (stable for the window's lifetime,
+#      survives workspace moves). ~/.local/state/scratchpad/main-obsidian-window
+#   2. STRUCTURE: the main window is TILED (floating == false). Popouts such as
+#      the scratchpad are FLOATING by construction. Picks the largest tiled
+#      Obsidian window.
+#   3. RESCUE: the largest Obsidian window of any kind.
+#
+# Usage:
+#   obs-open.sh "<vault-relative/path.md>"   open it in the main window
+#   obs-open.sh --which                      print the resolved window and exit
 # ==============================================================================
 set -uo pipefail
 
@@ -22,47 +39,128 @@ fi
 
 STATE_DIR="${HOME}/.local/state/scratchpad"
 STATE="${STATE_DIR}/main-obsidian-window"
-TARGET="${1:-}"
 
+clients() { hyprctl clients -j 2>/dev/null; }
+
+# Is this address a live, TILED Obsidian window (i.e. not a floating popout)?
+# An address alone must NEVER be trusted: after an Obsidian restart the window
+# addresses are reassigned, and the scratchpad can inherit the address the main
+# window had in the previous session.
+is_main_window() {
+    clients | jq -e --arg a "$1" \
+        '.[] | select(.address == $a)
+             | select((.class // "") | test("obsidian"; "i"))
+             | select(.floating == false)' >/dev/null 2>&1
+}
+
+# Resolve the main Obsidian window address. Never uses workspace numbers.
+resolve_main() {
+    local addr
+
+    # 1. remembered address — trusted only if it is still a TILED Obsidian
+    #    window (a floating match means it is now the scratchpad popout)
+    addr="$(cat "${STATE}" 2>/dev/null || true)"
+    if [ -n "${addr}" ] && is_main_window "${addr}"; then
+        printf '%s\n' "${addr}"; return
+    fi
+
+    # 2. structural: main window is TILED; scratchpad/popouts are FLOATING.
+    #    Largest area wins if several are tiled.
+    addr="$(clients | jq -r '
+        [ .[] | select((.class // "") | test("obsidian"; "i"))
+              | select(.floating == false) ]
+        | sort_by(-(.size[0] * .size[1]))
+        | (.[0].address // empty)')"
+    if [ -n "${addr}" ]; then
+        printf '%s\n' "${addr}"; return
+    fi
+
+    # 3. rescue: biggest Obsidian window regardless of floating
+    clients | jq -r '
+        [ .[] | select((.class // "") | test("obsidian"; "i")) ]
+        | sort_by(-(.size[0] * .size[1]))
+        | (.[0].address // empty)'
+}
+
+title_of() {
+    clients | jq -r --arg a "$1" '.[] | select(.address == $a) | .title' 2>/dev/null | head -n 1
+}
+
+active_addr() {
+    hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty'
+}
+
+focus_window() {
+    hyprctl dispatch "hl.dsp.focus({ window = 'address:$1' })" >/dev/null 2>&1 \
+        || hyprctl dispatch focuswindow "address:$1" >/dev/null 2>&1
+}
+
+# ---------------------------------------------------------------- --which mode
+if [ "${1:-}" = "--which" ]; then
+    addr="$(resolve_main)"
+    if [ -z "${addr}" ]; then
+        echo "no obsidian window found" >&2; exit 1
+    fi
+    clients | jq -r --arg a "${addr}" \
+        '.[] | select(.address == $a)
+             | "address=\(.address)  ws=\(.workspace.name)  floating=\(.floating)  title=\(.title)"'
+    exit 0
+fi
+
+TARGET="${1:-}"
 if [ -z "${TARGET}" ]; then
-    echo "usage: obs-open.sh <vault-relative-path>" >&2
+    echo "usage: obs-open.sh <vault-relative-path> | --which" >&2
     exit 2
 fi
 
-window_exists() {
-    hyprctl clients -j 2>/dev/null \
-        | jq -e --arg a "$1" '.[] | select(.address == $a)' >/dev/null 2>&1
-}
+addr="$(resolve_main)"
 
-addr="$(cat "${STATE}" 2>/dev/null || true)"
-
-# Stored address may be stale after an Obsidian restart — fall back to any
-# Obsidian window that is not the scratchpad popout.
-if [ -z "${addr}" ] || ! window_exists "${addr}"; then
-    addr="$(hyprctl clients -j 2>/dev/null \
-        | jq -r '.[] | select(.class | test("obsidian"; "i"))
-                 | select((.title // "") | test("000_SCRATCHPAD") | not)
-                 | .address' 2>/dev/null | head -n 1)"
-    if [ -n "${addr}" ] && [ "${addr}" != "null" ]; then
-        mkdir -p "${STATE_DIR}"
-        printf '%s\n' "${addr}" > "${STATE}"
+if [ -z "${addr}" ] || [ "${addr}" = "null" ]; then
+    # No Obsidian running — start the REAL launcher, which pins the Electron
+    # build the app expects. NEVER hand-pick /usr/lib/electron*/electron: running
+    # the asar under a different Electron build fights the profile's
+    # single-instance lock and can kill the app (incident 2026-12-12).
+    if [ -x /usr/bin/obsidian ]; then
+        setsid nohup /usr/bin/obsidian open "path=${TARGET}" \
+            >/tmp/obsidian-start.log 2>&1 < /dev/null &
+        echo "obs-open: Obsidian was not running — started it via /usr/bin/obsidian" >&2
+        exit 0
     fi
+    echo "obs-open: Obsidian is not running and /usr/bin/obsidian is missing" >&2
+    exit 1
 fi
 
-if [ -n "${addr}" ] && [ "${addr}" != "null" ]; then
-    hyprctl dispatch "hl.dsp.focus({ window = 'address:${addr}' })" >/dev/null 2>&1
-    sleep 0.3
-fi
+mkdir -p "${STATE_DIR}"
+printf '%s\n' "${addr}" > "${STATE}"
 
-# If the main Obsidian window is ALREADY showing this note as its active tab,
-# just focus it — opening another tab for the same file is pure noise.
-# The window title tracks the active note ("<note name> - Obsidian - …"), which is
-# reliable, whereas `obscli eval` runs against whichever Obsidian window its IPC
-# happens to attach to (often the scratchpad popout) and cannot be trusted here.
-main_title="$(hyprctl clients -j 2>/dev/null | jq -r --arg a "${addr}" '.[] | select(.address == $a) | .title' 2>/dev/null | head -n 1)"
+# Already the active tab of the main window? Just focus, do not duplicate a tab.
+# The window title tracks the active note: "<note name> - Obsidian - …"
 note_base="$(basename "${TARGET}" .md)"
+main_title="$(title_of "${addr}")"
 case "${main_title}" in
-    "${note_base} - Obsidian"*) exit 0 ;;
+    "${note_base} - Obsidian"*) focus_window "${addr}"; exit 0 ;;
 esac
 
-exec obscli open path="${TARGET}" newtab
+# Focus the main window and CONFIRM it took, before Obsidian routes the open.
+for _ in 1 2 3; do
+    focus_window "${addr}"
+    sleep 0.25
+    [ "$(active_addr)" = "${addr}" ] && break
+done
+
+if [ "$(active_addr)" != "${addr}" ]; then
+    echo "obs-open: warning — could not focus ${addr}; tab may land in another window" >&2
+fi
+
+obscli open path="${TARGET}" newtab
+rc=$?
+
+# Verify it actually landed in the main window (title tracks the active note).
+sleep 0.4
+after="$(title_of "${addr}")"
+case "${after}" in
+    "${note_base} - Obsidian"*) ;;
+    *) echo "obs-open: note — main window shows '${after}' (expected '${note_base}')" >&2 ;;
+esac
+
+exit ${rc}
