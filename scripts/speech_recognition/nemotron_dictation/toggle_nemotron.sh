@@ -36,6 +36,7 @@ SCRIPT_NAME="nemotron_realtime_stt.py"
 SCRIPT_PATH="$PROJECT_DIR/$SCRIPT_NAME"
 PID_FILE="/tmp/nemotron_dictation.pid"
 PAUSE_FILE="/tmp/nemotron_paused"
+READY_FILE="/tmp/nemotron_ready"
 
 # Function to stop (unloads VRAM)
 stop_dictation() {
@@ -48,6 +49,7 @@ stop_dictation() {
     fi
     pkill -9 -f "$SCRIPT_NAME" 2>/dev/null
     rm -f "$PAUSE_FILE" 2>/dev/null
+    rm -f "$READY_FILE" 2>/dev/null
     echo '{"text": "STOP", "class": "stopped", "alt": "stopped", "tooltip": "Nemotron STT: OFF"}' > "/tmp/nemotron_status.json"
     notify-send "Nemotron STT" "Status: STOPPED (VRAM Unloaded)" -i microphone-sensitivity-muted -t 2000
 }
@@ -56,6 +58,7 @@ stop_dictation() {
 start_dictation() {
     stop_dictation >/dev/null 2>&1
     echo "Starting Nemotron Dictation..."
+    rm -f "$READY_FILE" 2>/dev/null
     if command -v systemd-run >/dev/null 2>&1; then
         systemctl --user reset-failed nemotron-stt.service 2>/dev/null
         systemd-run --user --unit=nemotron-stt --slice=app-dictation.slice \
@@ -70,7 +73,7 @@ start_dictation() {
     REAL_PID=$(pgrep -f "$SCRIPT_NAME" | head -n 1)
     if [ -n "$REAL_PID" ]; then
         echo "$REAL_PID" > "$PID_FILE"
-        notify-send "Nemotron STT" "Status: STARTED (Loaded in VRAM)" -i microphone-sensitivity-high -t 3000
+        notify-send "Nemotron STT" "Status: LOADING (Model loading…)" -i dialog-information -t 3000
     else
         notify-send "Nemotron STT" "Status: ERROR (Failed to Start)" -i dialog-error -t 4000
         rm -f "$PID_FILE" 2>/dev/null

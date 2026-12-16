@@ -84,6 +84,7 @@ def trim_memory():
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "nemotron_config.json")
 PID_FILE = "/tmp/nemotron_dictation.pid"
 PAUSE_FILE = "/tmp/nemotron_paused"
+READY_FILE = "/tmp/nemotron_ready"
 GLOBAL_OVERRIDE_FILE = "/tmp/nemotron_global_typing_override"
 
 # --- Instant Idea Capture (F2) -------------------------------------------------
@@ -170,6 +171,8 @@ def signal_handler(sig, frame):
     try:
         if os.path.exists(PID_FILE):
             os.remove(PID_FILE)
+        if os.path.exists(READY_FILE):
+            os.remove(READY_FILE)
     except Exception:
         pass
     os._exit(0)
@@ -517,6 +520,11 @@ def main():
             f.write(str(os.getpid()))
     except Exception:
         pass
+    try:
+        if os.path.exists(READY_FILE):
+            os.remove(READY_FILE)
+    except Exception:
+        pass
 
     threading.Thread(target=pause_watcher, daemon=True).start()
     threading.Thread(target=hyprland_event_listener, daemon=True).start()
@@ -533,8 +541,6 @@ def main():
         subprocess.run(["notify-send", "Nemotron STT", f"Model Load Failed: {e}", "-i", "dialog-error", "-t", "4000"])
         sys.exit(1)
 
-    subprocess.run(["notify-send", "Nemotron STT", "Ready — Ghostty Terminal Target Active", "-i", "microphone-sensitivity-high", "-t", "2000"])
-
     # 2. Start Microphone Stream (1280 samples / 80ms chunks)
     stream = sd.InputStream(
         samplerate=SAMPLE_RATE,
@@ -544,6 +550,12 @@ def main():
         dtype=np.float32
     )
     stream.start()
+    try:
+        with open(READY_FILE, "w") as f:
+            f.write(str(os.getpid()))
+    except Exception:
+        pass
+    subprocess.run(["notify-send", "Nemotron STT", "READY — Listening → Terminal", "-i", "microphone-sensitivity-high", "-t", "2000"])
 
     first_chunk_size = processor.num_samples_first_audio_chunk
     per_chunk_size = processor.num_samples_per_audio_chunk
@@ -731,6 +743,8 @@ def main():
         try:
             if os.path.exists(PID_FILE):
                 os.remove(PID_FILE)
+            if os.path.exists(READY_FILE):
+                os.remove(READY_FILE)
         except Exception:
             pass
 

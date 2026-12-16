@@ -5,32 +5,34 @@
 # Visual Indicators:
 #   🔴 RED (#f38ba8)    : LISTENING / RECORDING Active
 #   🟡 YELLOW (#f9e2af) : PAUSED (Stand-by / Software Mute)
+#   🔵 BLUE (#89b4fa)   : LOADING (Blinking hourglass while model loads)
 #   ⚪ FADED (#585b70)  : OFF / NOT STARTED (VRAM Unloaded)
 # ==============================================================================
 
 PAUSE_FILE="/tmp/nemotron_paused"
-GLOBAL_OVERRIDE_FILE="/tmp/nemotron_global_typing_override"
+READY_FILE="/tmp/nemotron_ready"
 
 if pgrep -f "nemotron_realtime_stt.py" >/dev/null; then
-    if [ -f "$PAUSE_FILE" ]; then
+    if [ ! -f "$READY_FILE" ]; then
+        # Blink once per second while the model is loading (widget polls every 1s)
+        if [ $(( $(date +%s) % 2 )) -eq 0 ]; then
+            TEXT="󰔛"
+        else
+            TEXT=" "
+        fi
+        COLOR="#89b4fa" # 🔵 Blue (Model Loading)
+        CLASS="loading"
+        TOOLTIP="Nemotron STT: LOADING model…"
+    elif [ -f "$PAUSE_FILE" ]; then
         TEXT="󰍭"
         COLOR="#f9e2af" # 🟡 Amber Yellow (Traffic Light Pause)
         CLASS="paused"
-        if [ -f "$GLOBAL_OVERRIDE_FILE" ]; then
-            TOOLTIP="Nemotron STT: PAUSED [🌐 Global Window] (F4 to Resume · Ctrl+F4 for Tmux K8)"
-        else
-            TOOLTIP="Nemotron STT: PAUSED [💻 Tmux K8] (F4 to Resume · Shift+F4 to Power Off)"
-        fi
+        TOOLTIP="Nemotron STT: PAUSED (F4 to Resume · Shift+F4 to Power Off)"
     else
+        TEXT="󰍬"
         COLOR="#f38ba8" # 🔴 Vibrant Red (Recording / Listening Active)
         CLASS="recording"
-        if [ -f "$GLOBAL_OVERRIDE_FILE" ]; then
-            TEXT="󰌌"
-            TOOLTIP="Nemotron STT: RECORDING [🌐 Global Window] (F4 to Pause · Ctrl+F4 for Tmux K8)"
-        else
-            TEXT="󰍬"
-            TOOLTIP="Nemotron STT: RECORDING [💻 Tmux K8] (F4 to Pause · Shift+F4 to Power Off)"
-        fi
+        TOOLTIP="Nemotron STT: RECORDING → Terminal (F4 to Pause · Shift+F4 to Power Off)"
     fi
 else
     TEXT=""
