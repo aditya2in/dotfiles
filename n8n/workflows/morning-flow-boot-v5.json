@@ -1,10 +1,16 @@
 {
-  "name": "Morning Flow \u2014 Boot v5 (full pipeline, stage-numbered)",
+  "updatedAt": "2026-12-16T05:12:00.000Z",
+  "createdAt": "2026-12-03T15:54:58.457Z",
+  "id": "M5Vko9jOqeCGMblO",
+  "name": "Morning Flow — Boot v5 (full pipeline, stage-numbered)",
+  "description": null,
+  "active": true,
+  "isArchived": false,
   "nodes": [
     {
       "parameters": {},
       "id": "a5c00000-0001-4000-8000-000000000000",
-      "name": "\u25b6 Click to run",
+      "name": "▶ Click to run",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
@@ -34,7 +40,7 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
       },
       "id": "c1a90000-0000-4b00-9000-000000000000",
-      "name": "0 \u00b7 Why did you start?",
+      "name": "0 · Why did you start?",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
@@ -51,7 +57,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        380,
+        540,
         300
       ]
     },
@@ -64,7 +70,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        540,
+        700,
         300
       ]
     },
@@ -96,7 +102,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        700,
+        860,
         300
       ]
     },
@@ -109,7 +115,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1280,
+        1440,
         430
       ]
     },
@@ -122,7 +128,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1440,
+        1600,
         430
       ]
     },
@@ -135,7 +141,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1600,
+        1760,
         430
       ]
     },
@@ -148,7 +154,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1800,
+        1960,
         300
       ]
     },
@@ -161,7 +167,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1960,
+        2120,
         300
       ]
     },
@@ -174,7 +180,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2120,
+        2280,
         300
       ]
     },
@@ -206,7 +212,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        2280,
+        2440,
         300
       ]
     },
@@ -219,7 +225,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2440,
+        2600,
         180
       ]
     },
@@ -232,7 +238,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2600,
+        2760,
         430
       ]
     },
@@ -245,7 +251,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2760,
+        2920,
         430
       ]
     },
@@ -258,7 +264,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2920,
+        3080,
         430
       ]
     },
@@ -290,7 +296,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        3080,
+        3240,
         430
       ]
     },
@@ -303,7 +309,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3240,
+        3400,
         300
       ]
     },
@@ -316,7 +322,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3560,
+        3720,
         430
       ]
     },
@@ -329,7 +335,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3720,
+        3880,
         430
       ]
     },
@@ -342,7 +348,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4580,
+        4740,
         430
       ]
     },
@@ -355,7 +361,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4900,
+        5060,
         430
       ]
     },
@@ -368,7 +374,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        960,
+        1120,
         300
       ]
     },
@@ -400,19 +406,19 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1120,
+        1280,
         300
       ]
     },
     {
       "parameters": {
-        "content": "# \ud83c\udf05 Morning Flow \u2014 Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here \u2014 nothing is hidden inside the Python scripts.\n\n**Phase A questions \u2192 note effect:**\n| Question | Answer | Effect |\n|---|---|---|\n| **Q1 Maid (checkbox)** | \u2705 ticked | delegated blocks \u2192 `(Cook Delegated)` |\n| **Q1 Maid (checkbox)** | \u2b1c unticked | headings stay normal |\n| **Q2 Wife's routines** | given | add `## \ud83d\udc69 Wife's Routines` after Goal |\n| **Q2 Wife's routines** | empty | add nothing |\n| **Goal** | any | `## \ud83c\udfaf Goal for Today` |\n\n\u2705 ticked/given = the action runs \u00b7 \u2b1c unticked/empty = skipped",
+        "content": "# 🌅 Morning Flow — Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here — nothing is hidden inside the Python scripts.\n\n**Phase A questions → note effect:**\n| Question | Answer | Effect |\n|---|---|---|\n| **Q1 Maid (checkbox)** | ✅ ticked | delegated blocks → `(Cook Delegated)` |\n| **Q1 Maid (checkbox)** | ⬜ unticked | headings stay normal |\n| **Q2 Wife's routines** | given | add `## 👩 Wife's Routines` after Goal |\n| **Q2 Wife's routines** | empty | add nothing |\n| **Goal** | any | `## 🎯 Goal for Today` |\n\n✅ ticked/given = the action runs · ⬜ unticked/empty = skipped",
         "height": 340,
         "width": 1100,
         "color": "#24262B"
       },
       "id": "sticky-title",
-      "name": "\ud83d\udccc TITLE",
+      "name": "📌 TITLE",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -422,13 +428,13 @@
     },
     {
       "parameters": {
-        "content": "## \ud83c\udf05 Stage 0 \u2014 Why + Eligibility Gate\n**0 \u00b7 Why did you start?** \u2014 asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n\nThen the eligibility gate:\n- **0.1** Resolve deliverables \u2014 scan hubs for `output_pattern` / `base_file`.\n- **0.2** Status board \u2014 FOUND/MISSING per OS; delegate missing.\n- **0.3** All gates passed? \u2014 \u2705 continue \u00b7 \u274c stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
+        "content": "## 🌅 Stage 0 — Why + Eligibility Gate\n**0 · Why did you start?** — asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n\nThen the eligibility gate:\n- **0.1** Resolve deliverables — scan hubs for `output_pattern` / `base_file`.\n- **0.2** Status board — FOUND/MISSING per OS; delegate missing.\n- **0.3** All gates passed? — ✅ continue · ❌ stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
         "height": 360,
         "width": 760,
         "color": "#2A281C"
       },
-      "id": "sticky-stage-0-\u2014-eligibility-gate",
-      "name": "\ud83d\udccc Stage 0 \u2014 Eligibility Gate",
+      "id": "sticky-stage-0-—-eligibility-gate",
+      "name": "📌 Stage 0 — Eligibility Gate",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -438,49 +444,49 @@
     },
     {
       "parameters": {
-        "content": "## \ud83d\udcdd Stage 1 \u2014 Init & open the note\n- **1.0** Does the note exist? (idempotency check)\n- **1.0b** Already built? \u2014 \u2705 skip straight to Stage 2 \u00b7 \u274c copy the 999 template\n- **1.1** Copy `999 Master Routine Template.md` \u2192 `Journal_Files/YYYY-MM-DD.md`\n- **1.2** Open the note in Obsidian\n- **1.3** Nudge you to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
+        "content": "## 📝 Stage 1 — Init & open the note\n- **1.0** Does the note exist? (idempotency check)\n- **1.0b** Already built? — ✅ skip straight to Stage 2 · ❌ copy the 999 template\n- **1.1** Copy `999 Master Routine Template.md` → `Journal_Files/YYYY-MM-DD.md`\n- **1.2** Open the note in Obsidian\n- **1.3** Nudge you to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
         "height": 440,
         "width": 780,
         "color": "#1D2A22"
       },
-      "id": "sticky-stage-1-\u2014-init-&-open",
-      "name": "\ud83d\udccc Stage 1 \u2014 Init & Open",
+      "id": "sticky-stage-1-—-init-&-open",
+      "name": "📌 Stage 1 — Init & Open",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        900,
+        1060,
         60
       ]
     },
     {
       "parameters": {
-        "content": "## \ud83d\uddd3\ufe0f Stage 2 \u2014 Schedule the day\n**Phase A \u2014 ask first (no file changes):**\n- **2.1** Phase A questions \u2192 GUI form: Q1 maid (yes/no), Q2 wife\u2019s routines.\n- **2.2** Today\u2019s one-line goal.\n- **2.2b** Read answers \u2192 converts to booleans `q1_yes`, `q2_given`.\n\n**Q1 branch (node 2.2c):**\n- \u2705 **yes** \u2192 **2.3 Rename delegated blocks** \u2192 `(Cook Delegated)`\n- \u274c **no** \u2192 skip renaming, jump to **2.4**\n\n**Phase B \u2014 apply:**\n- **2.4** Remove weekend blocks (weekday)\n- **2.5** Inject livestate deliverable links\n- **2.6** Inject goal \u2192 `## \ud83c\udfaf Goal for Today`\n\n**Q2 branch (node 2.6a):**\n- \u2705 **given** \u2192 **2.6b Wife's routines** \u2192 `## \ud83d\udc69 Wife's Routines`\n- \u274c **empty** \u2192 skip, go to **2.7**\n\n- **2.7** Snapshot `_Planned` \u00b7 **2.8** Today at a Glance \u00b7 **2.9** Self-time report",
+        "content": "## 🗓️ Stage 2 — Schedule the day\n**Phase A — ask first (no file changes):**\n- **2.1** Phase A questions → GUI form: Q1 maid (yes/no), Q2 wife’s routines.\n- **2.2** Today’s one-line goal.\n- **2.2b** Read answers → converts to booleans `q1_yes`, `q2_given`.\n\n**Q1 branch (node 2.2c):**\n- ✅ **yes** → **2.3 Rename delegated blocks** → `(Cook Delegated)`\n- ❌ **no** → skip renaming, jump to **2.4**\n\n**Phase B — apply:**\n- **2.4** Remove weekend blocks (weekday)\n- **2.5** Inject livestate deliverable links\n- **2.6** Inject goal → `## 🎯 Goal for Today`\n\n**Q2 branch (node 2.6a):**\n- ✅ **given** → **2.6b Wife's routines** → `## 👩 Wife's Routines`\n- ❌ **empty** → skip, go to **2.7**\n\n- **2.7** Snapshot `_Planned` · **2.8** Today at a Glance · **2.9** Self-time report",
         "height": 540,
         "width": 2020,
         "color": "#1D2433"
       },
-      "id": "sticky-stage-2-\u2014-schedule-(phase-a-+-b)",
-      "name": "\ud83d\udccc Stage 2 \u2014 Schedule (Phase A + B)",
+      "id": "sticky-stage-2-—-schedule-(phase-a-+-b)",
+      "name": "📌 Stage 2 — Schedule (Phase A + B)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1740,
+        1900,
         60
       ]
     },
     {
       "parameters": {
-        "content": "## (Stage 3 removed)\nSnapshot/diff removed \u2014 you edit the note directly.",
+        "content": "## (Stage 3 removed)\nSnapshot/diff removed — you edit the note directly.",
         "height": 600,
         "width": 260,
         "color": "#271D33"
       },
-      "id": "sticky-stage-3-\u2014-manual-validation",
-      "name": "\ud83d\udccc Stage 3 \u2014 removed",
+      "id": "sticky-stage-3-—-manual-validation",
+      "name": "📌 Stage 3 — removed",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3840,
+        4000,
         120
       ]
     },
@@ -491,38 +497,51 @@
         "width": 640,
         "color": "#16302F"
       },
-      "id": "sticky-stage-4-\u2014-tasks-of-the-day",
-      "name": "\ud83d\udccc Stage 4 \u2014 removed",
+      "id": "sticky-stage-4-—-tasks-of-the-day",
+      "name": "📌 Stage 4 — removed",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4140,
+        4300,
         120
       ]
     },
     {
       "parameters": {
-        "content": "## \ud83c\udf19 Stage 5 \u2014 Weekend block\n**5.1** checks today's day:\n- Sat/Sun \u2192 **preserve** `## Weekend Routines #liveState/weekend` from the template\n- Mon\u2013Fri \u2192 **remove** that heading and everything under it\n\n**7.0** opens the finished daily note in Obsidian.",
+        "content": "## 🌙 Stage 5 — Weekend block\n**5.1** checks today's day:\n- Sat/Sun → **preserve** `## Weekend Routines #liveState/weekend` from the template\n- Mon–Fri → **remove** that heading and everything under it\n\n**7.0** opens the finished daily note in Obsidian.",
         "height": 600,
         "width": 420,
         "color": "#331D27"
       },
-      "id": "sticky-stage-5-\u2014-weekend-&-finalise",
-      "name": "\ud83d\udccc Stage 5 \u2014 Weekend & finalise",
+      "id": "sticky-stage-5-—-weekend-&-finalise",
+      "name": "📌 Stage 5 — Weekend & finalise",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4820,
+        4980,
         120
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-syncthing.py\""
+      },
+      "id": "e60bd3ff-a1a6-4698-a168-958890e7df37",
+      "name": "0.0 · Syncthing phone check",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        360,
+        300
       ]
     }
   ],
   "connections": {
-    "\u25b6 Click to run": {
+    "▶ Click to run": {
       "main": [
         [
           {
-            "node": "0 \u00b7 Why did you start?",
+            "node": "0 · Why did you start?",
             "type": "main",
             "index": 0
           }
@@ -782,11 +801,11 @@
         ]
       ]
     },
-    "0 \u00b7 Why did you start?": {
+    "0 · Why did you start?": {
       "main": [
         [
           {
-            "node": "0.1 Resolve deliverables (report)",
+            "node": "0.0 · Syncthing phone check",
             "type": "main",
             "index": 0
           }
@@ -797,7 +816,18 @@
       "main": [
         [
           {
-            "node": "0 \u00b7 Why did you start?",
+            "node": "0 · Why did you start?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0.0 · Syncthing phone check": {
+      "main": [
+        [
+          {
+            "node": "0.1 Resolve deliverables (report)",
             "type": "main",
             "index": 0
           }
@@ -805,12 +835,41 @@
       ]
     }
   },
-  "active": false,
   "settings": {},
-  "pinData": {},
-  "versionId": "0643885f-e034-4bd5-b6d1-b11b9f3f6b4b",
+  "staticData": null,
   "meta": {
     "instanceId": "local-test"
   },
-  "tags": []
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "8f114c10-6431-4a4d-870e-b94189faf5ab",
+  "activeVersionId": "8f114c10-6431-4a4d-870e-b94189faf5ab",
+  "versionCounter": 16,
+  "triggerCount": 1,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-12-03T15:54:58.460Z",
+      "createdAt": "2026-12-03T15:54:58.460Z",
+      "role": "workflow:owner",
+      "workflowId": "M5Vko9jOqeCGMblO",
+      "projectId": "USjFJAqeZIDjgWNs",
+      "project": {
+        "updatedAt": "2026-12-03T12:10:27.003Z",
+        "createdAt": "2026-12-03T12:08:40.610Z",
+        "id": "USjFJAqeZIDjgWNs",
+        "name": "aditya adi <aditya2in@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "8fd6620a-271b-427d-b55b-133f522fcbbd"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Morning Flow — Boot v5 (full pipeline, stage-numbered)",
+    "description": null
+  }
 }

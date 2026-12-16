@@ -15,6 +15,12 @@ DELAY="${1:-60}"        # default: wait 60s after login before firing
 # give the desktop and n8n time to settle
 sleep "$DELAY"
 
+# open the n8n workflow canvas in Brave first, so it is on screen alongside the
+# boot dialogs and cannot steal focus from them
+WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" XDG_RUNTIME_DIR=/run/user/1000 \
+  /opt/brave-bin/brave "http://localhost:5678/workflow/$WF" >/dev/null 2>&1 || true
+sleep 2
+
 # fire the flow (blocks until the webhook ACKs)
 curl --silent --show-error --max-time 300 -X POST "$URL" >/dev/null 2>&1 || exit 0
 

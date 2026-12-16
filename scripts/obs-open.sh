@@ -135,32 +135,51 @@ printf '%s\n' "${addr}" > "${STATE}"
 
 # Already the active tab of the main window? Just focus, do not duplicate a tab.
 # The window title tracks the active note: "<note name> - Obsidian - …"
-note_base="$(basename "${TARGET}" .md)"
+note_base="$(basename "${TARGET}")"
+note_base="${note_base%.*}"        # .md and .base alike: Obsidian titles drop the extension
 main_title="$(title_of "${addr}")"
 case "${main_title}" in
     "${note_base} - Obsidian"*) focus_window "${addr}"; exit 0 ;;
 esac
 
-# Focus the main window and CONFIRM it took, before Obsidian routes the open.
-for _ in 1 2 3; do
-    focus_window "${addr}"
-    sleep 0.25
-    [ "$(active_addr)" = "${addr}" ] && break
+# Focus the main window and CONFIRM it took.
+# The main window may sit on ANY workspace (2, 3, …) and on ANY monitor.
+# `hl.dsp.focus({ window = 'address:…' })` follows the window there — the script
+# never uses a workspace number and never moves the window.
+focus_main() {
+    local _try
+    for _try in 1 2 3 4; do
+        focus_window "${addr}"
+        sleep 0.25
+        [ "$(active_addr)" = "${addr}" ] && return 0
+    done
+    return 1
+}
+
+rc=0
+landed=0
+for attempt in 1 2; do
+    if ! focus_main; then
+        echo "obs-open: warning — could not focus ${addr} (main window); tab may land in another Obsidian window" >&2
+        echo "obs-open: warning — focus failed (${addr})"        # duplicated: stdout so no pipe can hide it
+    fi
+    obscli open path="${TARGET}" newtab
+    rc=$?
+    sleep 0.4
+    after="$(title_of "${addr}")"
+    case "${after}" in
+        "${note_base} - Obsidian"*) landed=1; break ;;
+    esac
+    echo "obs-open: retry ${attempt} — main window shows '${after}', expected '${note_base}'" >&2
+    echo "obs-open: retry ${attempt} — landed in another Obsidian window; retrying"   # stdout
 done
 
-if [ "$(active_addr)" != "${addr}" ]; then
-    echo "obs-open: warning — could not focus ${addr}; tab may land in another window" >&2
+if [ "${landed}" != "1" ]; then
+    echo "obs-open: FAILED — '${TARGET}' did not land in the main window (${addr})." >&2
+    echo "obs-open: FAILED — '${TARGET}' did not land in the main window (${addr})"
+    exit 1
 fi
 
-obscli open path="${TARGET}" newtab
-rc=$?
-
-# Verify it actually landed in the main window (title tracks the active note).
-sleep 0.4
-after="$(title_of "${addr}")"
-case "${after}" in
-    "${note_base} - Obsidian"*) ;;
-    *) echo "obs-open: note — main window shows '${after}' (expected '${note_base}')" >&2 ;;
-esac
-
+# Leave the user looking at the main window, wherever it lives.
+focus_main || true
 exit ${rc}

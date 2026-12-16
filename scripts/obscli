@@ -52,6 +52,23 @@ if [ -z "$ELECTRON_BIN" ] || [ ! -x "$ELECTRON_BIN" ]; then
     exit 1
 fi
 
+# Never spawn a rogue Obsidian instance. If Obsidian is not running, a CLI call
+# like `eval` starts a NEW Obsidian process that BECOMES the app, never exits,
+# and holds the lock (2026-12-16 incident: 6h lock, popout + obs-open dead).
+if command -v hyprctl >/dev/null 2>&1; then
+    clients="$(hyprctl clients -j 2>/dev/null || true)"
+    if [ -n "$clients" ]; then
+        case "${1:-}" in
+            version|help|--help|-h|--version) ;;
+            *)
+                if ! printf '%s' "$clients" | jq -e 'any(.[]; (.class // "") | test("obsidian"; "i"))' >/dev/null 2>&1; then
+                    echo "obscli: Obsidian is not running — launch obsidian first" >&2
+                    exit 2
+                fi ;;
+        esac
+    fi
+fi
+
 # One at a time. Each obscli call spawns a whole Electron process; concurrent
 # calls compete for the Obsidian profile lock. Serialise them.
 LOCK="${XDG_RUNTIME_DIR:-/tmp}/obscli.lock"
@@ -61,4 +78,10 @@ if ! flock -w 45 9; then
     exit 1
 fi
 
-exec "$ELECTRON_BIN" /usr/lib/obsidian/app.asar "$@"
+# Hard deadline. The lock fd 9 is inherited by the child, so a hung Electron
+# (e.g. `obscli eval` during boot) would keep the lock FOREVER and starve every
+# later call (2026-12-16 incident: PID 7613 held the lock 6h, killing both the
+# scratchpad popout and every obs-open.sh). `timeout` kills the child and the
+# lock releases with it. Override with OBS_CLI_TIMEOUT if a slow eval is needed.
+TIMEOUT_SECS="${OBS_CLI_TIMEOUT:-20}"
+exec timeout --signal=TERM --kill-after=5 "${TIMEOUT_SECS}" "$ELECTRON_BIN" /usr/lib/obsidian/app.asar "$@"
