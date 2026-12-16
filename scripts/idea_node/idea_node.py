@@ -99,11 +99,14 @@ def load_tracker() -> dict:
 
 
 def save_tracker(t: dict) -> None:
-    RUNTIME.mkdir(parents=True, exist_ok=True)
+    # TRACKER may be a symlink into the Logseq repo — replace the REAL file,
+    # never the symlink itself.
+    target = TRACKER.resolve() if TRACKER.is_symlink() else TRACKER
+    target.parent.mkdir(parents=True, exist_ok=True)
     t["updated"] = datetime.now().astimezone().isoformat(timespec="seconds")
-    tmp = TRACKER.with_suffix(".json.part")
+    tmp = target.with_name("." + target.name + ".part")
     tmp.write_text(json.dumps(t, indent=2, ensure_ascii=False) + "\n")
-    os.replace(tmp, TRACKER)
+    os.replace(tmp, target)
 
 
 def backfill(t: dict, inbox_files: list[Path], exclude_stems: set[str]) -> int:
