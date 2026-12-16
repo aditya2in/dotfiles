@@ -1,0 +1,438 @@
+{
+  "id": "pE4RKJymUzODBqWD",
+  "name": "IdeaNode — Voice Notes (Qwen3-ASR)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "▶ Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "🕒 Every 10 min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "triggerOn": "folder",
+        "path": "/home/adityaws/IdeaNode/inbox",
+        "events": [
+          "add",
+          "change"
+        ],
+        "options": {
+          "awaitWriteFinish": true,
+          "ignoreInitial": true,
+          "depth": 0
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "📁 New audio in inbox",
+      "type": "n8n-nodes-base.localFileTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --status --json"
+      },
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "1 · Read index + Syncthing",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        300,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = JSON.parse($input.first().json.stdout);\nreturn [{ json: {\n  audio: s.audio,\n  transcribed: s.transcribed,\n  appended: s.appended,\n  no_speech: s.no_speech,\n  transcribing: s.transcribing,\n  pending_transcribe: s.pending_transcribe,\n  pending_append: s.pending_append,\n  failed: s.failed,\n  syncthing_busy: s.syncthing_busy,\n  waiting_for_sync: s.waiting_for_sync,\n  anything_to_do: s.anything_to_do,\n  pending_files: s.pending_files,\n  pending_append_files: s.pending_append_files,\n  transcribing_files: s.transcribing_files,\n  failed_files: s.failed_files\n}}];"
+      },
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "name": "2 · Counts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.pending_transcribe + $json.pending_append + $json.transcribing + ($json.syncthing_busy ? 1 : 0) }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "3 · Anything to do?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        820,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --transcribe --json"
+      },
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "4 · ⏳ Transcribing (wait…)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --verify-notes --json"
+      },
+      "id": "a1000000-0000-4000-8000-000000000015",
+      "name": "5 · ✅ Confirm note written",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --append --json"
+      },
+      "id": "a1000000-0000-4000-8000-000000000011",
+      "name": "6 · 📝 Append to daily note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1660,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --verify-appended --json"
+      },
+      "id": "a1000000-0000-4000-8000-000000000016",
+      "name": "7 · ✅ Confirm added to daily note",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1940,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const tr = JSON.parse($('4 · ⏳ Transcribing (wait…)').first().json.stdout);\nconst vn = JSON.parse($('5 · ✅ Confirm note written').first().json.stdout);\nconst ap = JSON.parse($('6 · 📝 Append to daily note').first().json.stdout);\nconst va = JSON.parse($('7 · ✅ Confirm added to daily note').first().json.stdout);\nconst t = tr.transcribed || [];\nconst a = ap.appended || [];\nreturn [{ json: {\n  status: 'confirmed',\n  transcribed: t.length,\n  notes_confirmed: vn.checked,\n  appended: a.length,\n  appended_confirmed: va.checked,\n  failed: (tr.failed || []).length + (ap.failed || []).length,\n  files: [...t.map(x => x.audio + ' → ' + x.note), ...a.map(x => x.audio + ' → ' + x.journal)]\n}}];"
+      },
+      "id": "a1000000-0000-4000-8000-000000000010",
+      "name": "8 · 🎉 Done (confirmed)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        -180
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "😴 Nothing to do",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "ideanode-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b2000000-0000-4000-8000-000000000011",
+      "name": "🌐 Status webhook (GET /ideanode-status)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        620
+      ],
+      "webhookId": "ideanode-status"
+    },
+    {
+      "parameters": {
+        "command": "/home/adityaws/DOTfiles/scripts/idea_node/idea_node.sh --status --json"
+      },
+      "id": "b2000000-0000-4000-8000-000000000012",
+      "name": "S1 · Read index (status)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        300,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = JSON.parse($input.first().json.stdout);\nconst esc = v => String(v).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst cards = [\n  ['Audio', s.audio, '#1d4ed8'],\n  ['Transcribed', s.transcribed, '#047857'],\n  ['Appended', s.appended, '#6d28d9'],\n  ['No speech', s.no_speech, '#4b5563'],\n  ['Transcribing now', s.transcribing, s.transcribing ? '#d97706' : '#047857'],\n  ['To transcribe', s.pending_transcribe, s.pending_transcribe ? '#b45309' : '#047857'],\n  ['To append', s.pending_append, s.pending_append ? '#b45309' : '#047857'],\n  ['Failed', s.failed, s.failed ? '#b91c1c' : '#047857']\n];\nconst cardHtml = cards.map(([l,v,c]) => `<div class=\"card\"><div class=\"num\" style=\"color:${c}\">${v}</div><div class=\"lbl\">${l}</div></div>`).join('');\nconst list = (title, arr) => (arr && arr.length) ? `<h3>${title}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';\nconst banner = s.syncthing_busy ? `<div class=\"banner\">⏳ Syncthing is still syncing this folder — waiting (${esc(JSON.stringify(s.syncthing))})</div>` : '';\nconst qm = s.qwen_model || {state: 'down'};\nconst modelBanner = qm.state === 'warm' ? `<div class=\"banner green\">🟢 Qwen model warm on GPU (idle ${Math.round(qm.idle_seconds || 0)}s · unloads after ${qm.idle_unload_min} min)</div>` : qm.state === 'loading' ? `<div class=\"banner orange\">⏳ Qwen model loading on GPU (~38 s)…</div>` : qm.state === 'cold' ? `<div class=\"banner\">⚪ Qwen model cold — next note will load it (~38 s)</div>` : `<div class=\"banner red\">🔴 Qwen server down — will auto-start on next note</div>`;\nconst trans = s.transcribing_files && s.transcribing_files.length ? `<div class=\"banner orange\">⏳ Transcribing now: ${s.transcribing_files.map(esc).join(', ')} — Qwen3-ASR running…</div>` : '';\nconst html = `<!doctype html>\n<html><head><meta charset=\"utf-8\">\n<meta http-equiv=\"refresh\" content=\"5\">\n<title>IdeaNode Status</title>\n<style>\nbody{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:28px}\nh1{font-size:22px;margin:0 0 4px}\np.sub{margin:0 0 18px;color:#94a3b8;font-size:13px}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:1100px}\n.card{background:#1e293b;border-radius:14px;padding:18px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}\n.num{font-size:36px;font-weight:800;line-height:1}\n.lbl{margin-top:8px;color:#94a3b8;font-size:13px;letter-spacing:.4px}\n.bar{display:flex;align-items:center;gap:14px;margin:18px 0 8px}\na.btn{background:#2563eb;color:white;text-decoration:none;padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600}\n.banner{background:#1e3a8a;color:#dbeafe;padding:12px 16px;border-radius:10px;margin:14px 0;font-size:14px;max-width:1100px}\n.banner.orange{background:#7c2d12;color:#ffedd5}\n.banner.green{background:#064e3b;color:#d1fae5}\n.banner.red{background:#7f1d1d;color:#fee2e2}\nh3{margin:22px 0 6px;font-size:14px;color:#fbbf24}\nul{margin:0;padding-left:20px;font-size:14px;color:#cbd5e1}\n.small{color:#64748b;font-size:12px;margin-top:24px}\n</style></head><body>\n<h1>🎙️ IdeaNode — Voice Notes Status</h1>\n<p class=\"sub\">Auto-refreshes every 5 seconds · source: ~/.local/state/idea-node/tracker.json</p>\n${modelBanner}${banner}${trans}\n<div class=\"bar\"><a class=\"btn\" href=\"\">↻ Refresh now</a><span class=\"sub\" id=\"ts\"></span></div>\n<div class=\"grid\">${cardHtml}</div>\n${list('Transcribing now', s.transcribing_files)}\n${list('To transcribe', s.pending_files)}\n${list('To append', s.pending_append_files)}\n${list('Failed', s.failed_files)}\n<p class=\"small\">Transcribed = local note in ~/IdeaNode/notes/&lt;stem&gt;_qwen.md · Appended = in Logseq daily note under ## Voice Notes</p>\n<script>document.getElementById('ts').textContent='Last loaded: '+new Date().toLocaleString();</script>\n</body></html>`;\nreturn [{ json: { html } }];"
+      },
+      "id": "b2000000-0000-4000-8000-000000000013",
+      "name": "S2 · Build status page",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b2000000-0000-4000-8000-000000000014",
+      "name": "S3 · Respond HTML",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        880,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## IdeaNode — Voice Notes\n\n📱 Phone → Syncthing → `~/IdeaNode/inbox`\n\n**Main flow (every step waits for the previous one)**\n1 Read index → 2 **Counts** → 3 Anything to do?\n4 ⏳ Transcribing (waits until Qwen finishes)\n5 ✅ Confirm note written (`notes/<stem>_qwen.md`)\n6 📝 Append to daily note\n7 ✅ Confirm added to daily note (`audio::` in journal)\n8 🎉 Done (confirmed)\n\n**Status page (same workflow)**\n`http://127.0.0.1:5678/webhook/ideanode-status`\nAuto-refresh 5 s · shows \"Transcribing now\" + Syncthing wait\n\nIndex: `~/.local/state/idea-node/tracker.json`",
+        "height": 420,
+        "width": 500,
+        "color": 4
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "📌 Info",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "▶ Run now": {
+      "main": [
+        [
+          {
+            "node": "1 · Read index + Syncthing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🕒 Every 10 min": {
+      "main": [
+        [
+          {
+            "node": "1 · Read index + Syncthing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📁 New audio in inbox": {
+      "main": [
+        [
+          {
+            "node": "1 · Read index + Syncthing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1 · Read index + Syncthing": {
+      "main": [
+        [
+          {
+            "node": "2 · Counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2 · Counts": {
+      "main": [
+        [
+          {
+            "node": "3 · Anything to do?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3 · Anything to do?": {
+      "main": [
+        [
+          {
+            "node": "4 · ⏳ Transcribing (wait…)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "😴 Nothing to do",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4 · ⏳ Transcribing (wait…)": {
+      "main": [
+        [
+          {
+            "node": "5 · ✅ Confirm note written",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 · ✅ Confirm note written": {
+      "main": [
+        [
+          {
+            "node": "6 · 📝 Append to daily note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6 · 📝 Append to daily note": {
+      "main": [
+        [
+          {
+            "node": "7 · ✅ Confirm added to daily note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7 · ✅ Confirm added to daily note": {
+      "main": [
+        [
+          {
+            "node": "8 · 🎉 Done (confirmed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌐 Status webhook (GET /ideanode-status)": {
+      "main": [
+        [
+          {
+            "node": "S1 · Read index (status)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "S1 · Read index (status)": {
+      "main": [
+        [
+          {
+            "node": "S2 · Build status page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "S2 · Build status page": {
+      "main": [
+        [
+          {
+            "node": "S3 · Respond HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

@@ -1,5 +1,5 @@
 [Unit]
-Description=IdeaNode: transcribe audio dropped in ~/IdeaNode/inbox
+Description=IdeaNode: transcribe inbox audio with Qwen3-ASR → Logseq daily note
 # Documentation pointer lives in the runbook (paths contain & and % which systemd
 # mangles as specifiers, so it is not set here).
 After=network.target
@@ -8,7 +8,7 @@ After=network.target
 Type=oneshot
 # Type=oneshot is the whole point: the process exits when the queue is empty,
 # which releases the ASR model from VRAM. No idle daemon, by design.
-ExecStart=%h/DOTfiles/scripts/idea_node/worker.sh --engine parakeet
+ExecStart=%h/DOTfiles/scripts/idea_node/idea_node.sh
 TimeoutStartSec=3600
 Restart=no
 Nice=10

@@ -1,0 +1,16 @@
+[Unit]
+Description=IdeaNode: warm Qwen3-ASR 1.7B transcription server (127.0.0.1:10311)
+After=network.target
+
+[Service]
+Type=simple
+Environment=QWEN_IDLE_UNLOAD_MIN=15
+ExecStart=%h/DOTfiles/scripts/idea_node/qwen_server.sh
+Restart=on-failure
+RestartSec=3
+Nice=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
