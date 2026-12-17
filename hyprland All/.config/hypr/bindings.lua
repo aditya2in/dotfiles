@@ -20,11 +20,21 @@ o.bind("SUPER + Z", "Hyprshot Region", "hyprshot -m region")
 -- moves/floats/pins the popout to workspace 1 when it gains focus.
 -- (The old "SUPER + code:49" bind registered an empty key and could never fire.)
 
--- 2b. Instant Idea Capture (F2). F2 starts/saves.
--- SHIFT + F2 is deliberately UNBOUND (discard = Esc / Ctrl+C inside the box).
+-- 2b. Instant Idea Capture (F2) + tap/hold — 2026-12-17.
+-- Hyprland's native long_press flag never fired for F2/F3 here, so tap vs hold
+-- is measured from press/release events (o.bind_hold) in hotkey_tap_hold.sh:
+--   F2 tap   = Instant Idea Capture (starts/saves)
+--   F2 hold  = open today's daily note in Obsidian
+-- SHIFT + F2 stays unbound (discard = Esc / Ctrl+C inside the box).
 hl.unbind("F2")
 hl.unbind("SHIFT + F2")
-o.bind("F2", "Instant Idea Capture", "bash /home/adityaws/DOTfiles/scripts/idea_capture/idea_capture.sh")
+o.bind_hold("F2", "F2 press", "bash /home/adityaws/DOTfiles/scripts/hotkey_tap_hold.sh F2 press", "F2 release", "bash /home/adityaws/DOTfiles/scripts/hotkey_tap_hold.sh F2 release")
+
+-- 2c. Project Idea Capture (F3) — 2026-12-17.
+--   F3 tap   = capture toggle into the CURRENT project (it becomes a next task)
+--   F3 hold  = open Master Project Tasks base (🎯 Current Project view)
+hl.unbind("F3")
+o.bind_hold("F3", "F3 press", "bash /home/adityaws/DOTfiles/scripts/hotkey_tap_hold.sh F3 press", "F3 release", "bash /home/adityaws/DOTfiles/scripts/hotkey_tap_hold.sh F3 release")
 
 -- 3. Workspace Navigation Overrides
 -- Keep SUPER + TAB bound to previous workspace even after hyprmoncfg-monitors.lua

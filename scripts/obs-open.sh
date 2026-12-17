@@ -165,11 +165,16 @@ for attempt in 1 2; do
     fi
     obscli open path="${TARGET}" newtab
     rc=$?
-    sleep 0.4
-    after="$(title_of "${addr}")"
-    case "${after}" in
-        "${note_base} - Obsidian"*) landed=1; break ;;
-    esac
+    # Obsidian updates the window title asynchronously; poll up to 4s before
+    # declaring the tab lost (a fixed 0.4s check caused a needless ~20s retry).
+    for _w in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
+        sleep 0.25
+        after="$(title_of "${addr}")"
+        case "${after}" in
+            "${note_base} - Obsidian"*) landed=1; break ;;
+        esac
+    done
+    [ "${landed}" = "1" ] && break
     echo "obs-open: retry ${attempt} — main window shows '${after}', expected '${note_base}'" >&2
     echo "obs-open: retry ${attempt} — landed in another Obsidian window; retrying"   # stdout
 done
