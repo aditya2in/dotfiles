@@ -49,6 +49,8 @@ if [ "${PHASE}" = "release" ]; then
     rm -f "${TS}"
     now=$(date +%s%3N)
     held=$(( now - start ))
+    printf '%s %s held=%sms %s\n' "$(date +%H:%M:%S)" "${KEY}" "${held}" \
+        "$([ "${held}" -ge "${THRESHOLD_MS}" ] && echo HOLD || echo TAP)" >> "${STATE}/tap.log"
     if [ "${held}" -ge "${THRESHOLD_MS}" ]; then
         setsid bash -c "${LONG}" >/dev/null 2>&1 < /dev/null &
     else

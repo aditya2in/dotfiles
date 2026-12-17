@@ -7,4 +7,5 @@ export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
 
 notify-send "Opening Master Project Tasks base…" -i dialog-information -t 300 2>/dev/null || true
 BASE_REL="All Things/Agents/Data_OS/base_files/DATA_OS_MASTER_PROJECT_TASKS.base"
-exec bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${BASE_REL}"
+bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${BASE_REL}" >/dev/null 2>&1 || true
+exec bash "${HOME}/DOTfiles/scripts/project_capture/focus_projects_window.sh"

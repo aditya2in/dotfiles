@@ -7,8 +7,8 @@
 #   Enter      in the box   -> SAVE
 #   Esc/Ctrl+C in the box   -> DISCARD
 #
-# After save: opens the Master Project Tasks base in Obsidian (main window) and
-# jumps to tmux K8 window 15 "Projects" (plain shell; auto-created if missing).
+# After save: opens the Master Project Tasks base in Obsidian (main window).
+# Quick capture NEVER jumps tmux windows (that is F3 HOLD only).
 # Dictation buffer is the SAME one F2 uses (nemotron writes only there while the
 # idea-capture `active` marker exists).
 # ==============================================================================
@@ -115,40 +115,6 @@ arrange_box() {
 }
 arrange_box &
 
-LOG="${STATE}/focus.log"
-flog() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" >> "${LOG}"; }
-
-focus_projects_window() {
-    flog "focus called TMUX=${TMUX:-none} sig=${HYPRLAND_INSTANCE_SIGNATURE:-none}"
-    tmux has-session -t K8 2>/dev/null || { flog "no K8 session"; return 0; }
-    if ! tmux list-windows -t K8 -F '#{window_name}' 2>/dev/null | grep -qx "Projects"; then
-        # Window 15 "Projects" is a plain terminal shell (no viewer).
-        tmux new-window -d -t K8:15 -n "Projects" -c "${VAULT}/${PROJECTS_VAULT}" >/dev/null 2>&1 || true
-        sleep 0.3
-    fi
-    tmux select-window -t K8:Projects >/dev/null 2>&1 || true
-    flog "selected: $(tmux display-message -p -t K8 'now=#{window_index}:#{window_name}' 2>&1)"
-    local cpid p caddr
-    cpid=$(tmux list-clients -t K8 -F '#{client_pid}' 2>/dev/null | head -n 1)
-    flog "client_pid=${cpid:-none}"
-    if [ -n "${cpid}" ]; then
-        # tmux client → shell → terminal (ghostty): walk up ancestors to find
-        # the Hyprland window whose pid matches.
-        p="${cpid}"
-        for _ in 1 2 3 4 5 6; do
-            p=$(ps -o ppid= -p "${p}" 2>/dev/null | tr -d ' ')
-            [ -z "${p}" ] || [ "${p}" = "1" ] && break
-            caddr=$(hyprctl clients -j 2>/dev/null \
-                    | jq -r --argjson p "${p}" '.[] | select(.pid == $p) | .address' 2>/dev/null \
-                    | head -n 1)
-            [ -n "${caddr}" ] && [ "${caddr}" != "null" ] && break
-        done
-        flog "ancestor p=${p} caddr=${caddr:-none}"
-        [ -n "${caddr:-}" ] && [ "${caddr}" != "null" ] && \
-            flog "hypr focus: $(hyprctl dispatch "hl.dsp.focus({ window = 'address:${caddr}' })" 2>&1)" || flog "no caddr"
-    fi
-}
-
 wait "${GHOSTTY_PID}"
 rc=$?
 
@@ -161,7 +127,6 @@ if [ "${rc}" -eq 0 ]; then
             # Open the Master Project Tasks base (view: 🎯 Current Project).
             bash "${HOME}/DOTfiles/scripts/obs-open.sh" \
                 "All Things/Agents/Data_OS/base_files/DATA_OS_MASTER_PROJECT_TASKS.base" >/dev/null 2>&1 || true
-            focus_projects_window
         else
             notify "Save failed — could not create task note" "dialog-error" 4000
         fi
