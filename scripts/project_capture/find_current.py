@@ -2,7 +2,7 @@
 """
 find_current.py — print the path of the CURRENT project file.
 
-The current project is the single file in Data_OS/data/projects/ whose YAML
+The current project is the single file in Projects_OS/projects/ whose YAML
 frontmatter has `current: true`. Prints its absolute path and exits 0.
 No match  -> exits 1.
 2+ matches -> prints the first and a warning on stderr, exits 0.
@@ -10,7 +10,7 @@ No match  -> exits 1.
 import sys
 from pathlib import Path
 
-PROJECTS = Path.home() / "Obsidian" / "All Things" / "Agents" / "Data_OS" / "data" / "projects"
+PROJECTS = Path.home() / "Obsidian" / "All Things" / "Agents" / "Projects_OS" / "projects"
 
 
 def frontmatter(path: Path) -> str:

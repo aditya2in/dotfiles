@@ -29,7 +29,7 @@ TASK_PY="${DIR}/task_capture.py"
 FIND_PY="${DIR}/find_current.py"
 PY=/usr/bin/python3
 VAULT="${HOME}/Obsidian"
-PROJECTS_VAULT="All Things/Agents/Data_OS/data/projects"
+PROJECTS_VAULT="All Things/Agents/Projects_OS/projects"
 
 notify() { notify-send "Project Capture" "$1" -i "${2:-dialog-information}" -t "${3:-2200}" 2>/dev/null || true; }
 
@@ -126,7 +126,7 @@ if [ "${rc}" -eq 0 ]; then
             notify "Next task → ${PROJECT_NAME} ✅" "emblem-ok"
             # Open the Master Project Tasks base (view: 🎯 Current Project).
             bash "${HOME}/DOTfiles/scripts/obs-open.sh" \
-                "All Things/Agents/Data_OS/base_files/DATA_OS_MASTER_PROJECT_TASKS.base" >/dev/null 2>&1 || true
+                "All Things/Agents/Projects_OS/base_files/PROJECTS_OS_MASTER_PROJECT_TASKS.base" >/dev/null 2>&1 || true
         else
             notify "Save failed — could not create task note" "dialog-error" 4000
         fi

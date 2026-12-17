@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Jump to tmux K8 window 15 "Projects" (plain shell; created if missing) and
-# focus the Hyprland terminal hosting the K8 client. Called by F3 HOLD
-# (open_project.sh) only — quick F3 capture never jumps.
+# focus_k8_window.sh <window_name> <index> [cwd]
+# Jump to tmux K8 window <index> named <window_name> (plain shell; created if
+# missing) and focus the Hyprland terminal hosting the K8 client.
 set -uo pipefail
 export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
 export HYPRLAND_INSTANCE_SIGNATURE="${HYPRLAND_INSTANCE_SIGNATURE:-$(ls -1t "${XDG_RUNTIME_DIR}/hypr" 2>/dev/null | head -n 1)}"
-VAULT="${HOME}/Obsidian"
-PROJECTS_DIR="${VAULT}/All Things/Agents/Data_OS/data/projects"
+NAME="${1:-}"; IDX="${2:-}"; DIR="${3:-$HOME}"
 
+[ -n "${NAME}" ] && [ -n "${IDX}" ] || exit 2
 tmux has-session -t K8 2>/dev/null || exit 0
-if ! tmux list-windows -t K8 -F '#{window_name}' 2>/dev/null | grep -qx "Projects"; then
-    tmux new-window -d -t K8:15 -n "Projects" -c "${PROJECTS_DIR}" >/dev/null 2>&1 || true
+if ! tmux list-windows -t K8 -F '#{window_name}' 2>/dev/null | grep -qx "${NAME}"; then
+    tmux new-window -d -t "K8:${IDX}" -n "${NAME}" -c "${DIR}" >/dev/null 2>&1 || true
     sleep 0.3
 fi
-tmux select-window -t K8:Projects >/dev/null 2>&1 || true
+tmux select-window -t "K8:${NAME}" >/dev/null 2>&1 || true
 
 cpid=$(tmux list-clients -t K8 -F '#{client_pid}' 2>/dev/null | head -n 1)
 [ -n "${cpid}" ] || exit 0

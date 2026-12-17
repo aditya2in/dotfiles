@@ -4,7 +4,7 @@ task_capture.py — turn one F3 capture into a new task note (Inbox row).
 
 Usage: task_capture.py <current_project.md> <text>
 
-Creates Data_OS/data/project_tasks/T{YY}{MM}-{NNNN}-{slug}.md with:
+Creates Projects_OS/project_tasks/T{YY}{MM}-{NNNN}-{slug}.md with:
     project: <project filename (stem)>     ← connect-by-name
     status:  next
     priority: medium
@@ -18,8 +18,8 @@ import time
 from pathlib import Path
 
 VAULT = Path.home() / "Obsidian"
-DATA = VAULT / "All Things" / "Agents" / "Data_OS" / "data"
-TASKS = DATA / "project_tasks"
+PROJECTS_OS = VAULT / "All Things" / "Agents" / "Projects_OS"
+TASKS = PROJECTS_OS / "project_tasks"
 
 
 def frontmatter(text: str) -> dict:
