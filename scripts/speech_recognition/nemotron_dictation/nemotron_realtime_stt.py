@@ -123,6 +123,9 @@ is_running = True
 is_scratchpad_focused = False
 audio_queue = queue.Queue()
 typing_queue = queue.Queue()
+audio_stream = None
+audio_stream_lock = threading.Lock()
+last_audio_cb_ts = time.time()
 
 class DirectTokenStreamer(BaseStreamer):
     """
@@ -479,8 +482,78 @@ def compute_rms(audio_chunk):
     return float(np.sqrt(np.mean(audio_chunk ** 2)))
 
 def audio_callback(indata, frames, time_info, status):
+    global last_audio_cb_ts
+    last_audio_cb_ts = time.time()
     if not is_paused:
         audio_queue.put(indata[:, 0].copy())
+
+
+def start_audio_stream():
+    """(Re)open the microphone stream on the current default input device."""
+    global audio_stream, last_audio_cb_ts
+    with audio_stream_lock:
+        st = sd.InputStream(
+            samplerate=SAMPLE_RATE,
+            channels=1,
+            blocksize=1280,
+            callback=audio_callback,
+            dtype=np.float32
+        )
+        st.start()
+        audio_stream = st
+        last_audio_cb_ts = time.time()
+
+
+def stop_audio_stream():
+    global audio_stream
+    with audio_stream_lock:
+        st = audio_stream
+        audio_stream = None
+        if st is not None:
+            try:
+                st.stop()
+            except Exception:
+                pass
+            try:
+                st.close()
+            except Exception:
+                pass
+
+
+def reopen_audio_stream(reason):
+    """Reopen the mic stream after a device re-enumeration (KVM switch / USB replug)."""
+    if not is_running:
+        return
+    print(f"🔄 Microphone stream stale ({reason}) — reopening...", flush=True)
+    stop_audio_stream()
+    for attempt in range(1, 6):
+        if not is_running:
+            return
+        try:
+            start_audio_stream()
+            print("✅ Microphone stream reopened", flush=True)
+            return
+        except Exception as e:
+            print(f"⚠️ Reopen attempt {attempt}/5 failed: {e}", flush=True)
+            time.sleep(1.0)
+
+
+def audio_watchdog():
+    """Reopen the mic stream when audio callbacks stop (USB device re-enumerated).
+
+    Skips while paused so the lock-screen pause state is never bypassed.
+    """
+    while is_running:
+        time.sleep(2.0)
+        if not is_running or is_paused:
+            continue
+        with audio_stream_lock:
+            alive = audio_stream is not None
+        if not alive:
+            continue
+        stalled_for = time.time() - last_audio_cb_ts
+        if stalled_for > 3.0:
+            reopen_audio_stream(f"no audio callbacks for {stalled_for:.1f}s")
 
 def memory_watchdog():
     """Background watchdog: checks VmRSS every 15s and forces heap cleanup or clean restart if bloated."""
@@ -542,14 +615,8 @@ def main():
         sys.exit(1)
 
     # 2. Start Microphone Stream (1280 samples / 80ms chunks)
-    stream = sd.InputStream(
-        samplerate=SAMPLE_RATE,
-        channels=1,
-        blocksize=1280,
-        callback=audio_callback,
-        dtype=np.float32
-    )
-    stream.start()
+    start_audio_stream()
+    threading.Thread(target=audio_watchdog, daemon=True).start()
     try:
         with open(READY_FILE, "w") as f:
             f.write(str(os.getpid()))
@@ -589,6 +656,8 @@ def main():
     pre_roll_buffer = deque(maxlen=15)
     streamer = DirectTokenStreamer(processor.tokenizer)
     MAX_UTTERANCE_SECONDS = 10.0
+    paused_trim_interval = 10.0
+    last_paused_trim = 0.0
 
     try:
         while is_running:
@@ -599,7 +668,10 @@ def main():
                     except queue.Empty:
                         break
                 pre_roll_buffer.clear()
-                trim_memory()
+                now_paused = time.time()
+                if now_paused - last_paused_trim >= paused_trim_interval:
+                    trim_memory()
+                    last_paused_trim = now_paused
                 time.sleep(0.15)
                 continue
 
@@ -737,8 +809,7 @@ def main():
             pass
     finally:
         is_running = False
-        stream.stop()
-        stream.close()
+        stop_audio_stream()
         typing_queue.put(None)
         try:
             if os.path.exists(PID_FILE):
