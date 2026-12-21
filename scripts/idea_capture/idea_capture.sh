@@ -126,16 +126,10 @@ if [ "${rc}" -eq 0 ]; then
             notify "Idea saved ✅" "emblem-ok"
             # Show WHERE it landed: the journal itself, which Obsidian reaches
             # through the vault symlink "ENV3 - Sustain/Logseq" -> ~/Logseq Sync 17Sep2025.
-            # The Idea OS intake mirror is still refreshed (silently) so the
-            # Fitness/Ascent/Idea Bases keep working, but it is never surfaced.
-            local today journal ingest intake
+            # Direct-journal model (2026-12-18): no intake copy is made or refreshed.
+            local today journal
             today=$(date +%Y_%m_%d)
             journal="ENV3 - Sustain/Logseq/journals/${today}.md"
-            ingest="${HOME}/Obsidian/All Things/Agents/Idea_OS/scripts/ingest.sh"
-            intake="${HOME}/Obsidian/All Things/Agents/Idea_OS/intake/${today}.ideaos.md"
-            if [ -f "${ingest}" ]; then
-                bash "${ingest}" --refresh "${today}" >/dev/null 2>&1 || true
-            fi
             bash "${HOME}/DOTfiles/scripts/obs-open.sh" "${journal}" >/dev/null 2>&1 || true
         else
             notify "Save failed — see ~/.local/state/idea-capture/journal.log" "dialog-error" 4000

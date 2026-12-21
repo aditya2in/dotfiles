@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:12:00.000Z",
+  "updatedAt": "2026-12-20T11:18:24.527Z",
   "createdAt": "2026-12-03T15:54:58.457Z",
   "id": "M5Vko9jOqeCGMblO",
   "name": "Morning Flow — Boot v5 (full pipeline, stage-numbered)",
@@ -15,7 +15,7 @@
       "typeVersion": 1,
       "position": [
         0,
-        300
+        760
       ]
     },
     {
@@ -31,7 +31,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        140
+        560
       ],
       "webhookId": "morning-flow"
     },
@@ -40,12 +40,12 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/startup-why.sh\" 0"
       },
       "id": "c1a90000-0000-4b00-9000-000000000000",
-      "name": "0 · Why did you start?",
+      "name": "1.1 · Why did you start?",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        180,
-        300
+        280,
+        560
       ]
     },
     {
@@ -53,12 +53,12 @@
         "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-stage0.sh\""
       },
       "id": "a5c00000-0003-4000-8000-000000000000",
-      "name": "0.1 Resolve deliverables (report)",
+      "name": "1.3 · Resolve deliverables (report)",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        540,
-        300
+        920,
+        560
       ]
     },
     {
@@ -66,12 +66,12 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-gateui.py\""
       },
       "id": "a5c00000-0004-4000-8000-000000000000",
-      "name": "0.2 Status board + delegation",
+      "name": "1.4 · Status board + delegation",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        700,
-        300
+        1240,
+        560
       ]
     },
     {
@@ -98,12 +98,12 @@
         "options": {}
       },
       "id": "a5c00000-0005-4000-8000-000000000000",
-      "name": "0.3 All gates passed?",
+      "name": "1.5 · 🔀 All gates passed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        860,
-        300
+        1560,
+        560
       ]
     },
     {
@@ -111,12 +111,12 @@
         "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" create"
       },
       "id": "a5c00000-0006-4000-8000-000000000000",
-      "name": "1.1 Copy 999 template",
+      "name": "2.3 · ↳ Copy 999 template",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1440,
-        430
+        2540,
+        760
       ]
     },
     {
@@ -124,12 +124,12 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-create-note.sh\" open"
       },
       "id": "a5c00000-0007-4000-8000-000000000000",
-      "name": "1.2 Open the note",
+      "name": "2.4 · ↳ Open the note",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1600,
-        430
+        2860,
+        760
       ]
     },
     {
@@ -137,25 +137,25 @@
         "command": "notify-send -a \"Morning Flow\" \"Daily note ready\" \"Open the Day Planner panel on the right to see today's schedule.\""
       },
       "id": "a5c00000-0008-4000-8000-000000000000",
-      "name": "1.3 Look at the Day Planner",
+      "name": "2.5 · ↳ Look at the Day Planner",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1760,
-        430
+        3180,
+        760
       ]
     },
     {
       "parameters": {
-        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.1"
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.1"
       },
       "id": "a5c00000-0009-4000-8000-000000000000",
-      "name": "2.1 Phase A questions",
+      "name": "3.1 · Phase A questions",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1960,
-        300
+        3720,
+        560
       ]
     },
     {
@@ -163,25 +163,25 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-goal.sh\""
       },
       "id": "a5c00000-0010-4000-8000-000000000000",
-      "name": "2.2 Today's one-line goal",
+      "name": "3.2 · Today's one-line goal",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2120,
-        300
+        4040,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.2b"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.3"
       },
       "id": "b2000000-0022-4b00-9000-000000000022",
-      "name": "2.2b Read answers",
+      "name": "3.3 · Read answers",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2280,
-        300
+        4360,
+        560
       ]
     },
     {
@@ -208,38 +208,38 @@
         "options": {}
       },
       "id": "b2000000-0023-4b00-9000-000000000023",
-      "name": "2.2c Q1 Maid confirmed?",
+      "name": "3.4 · 🔀 Q1 Maid confirmed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        2440,
-        300
+        4680,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.3"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.5"
       },
       "id": "a5c00000-0011-4000-8000-000000000000",
-      "name": "2.3 Rename delegated blocks",
+      "name": "3.5 · ↳ Rename delegated blocks",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2600,
-        180
+        5000,
+        760
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.4"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.6"
       },
       "id": "a5c00000-0012-4000-8000-000000000000",
-      "name": "2.4 Remove weekend blocks (weekday)",
+      "name": "3.6 · Remove weekend blocks (weekday)",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2760,
-        430
+        5320,
+        560
       ]
     },
     {
@@ -247,12 +247,12 @@
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" livestate"
       },
       "id": "a5c00000-0013-4000-8000-000000000000",
-      "name": "2.5 Inject livestate links",
+      "name": "3.7 · Inject livestate links",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2920,
-        430
+        5640,
+        560
       ]
     },
     {
@@ -260,12 +260,12 @@
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" goal"
       },
       "id": "a5c00000-0014-4000-8000-000000000000",
-      "name": "2.6 Inject goal",
+      "name": "3.8 · Inject goal",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3080,
-        430
+        5960,
+        560
       ]
     },
     {
@@ -279,7 +279,7 @@
           "conditions": [
             {
               "id": "c_26a",
-              "leftValue": "={{ JSON.parse($('2.2b Read answers').item.json.stdout).q2 }}",
+              "leftValue": "={{ JSON.parse($('3.3 · Read answers').item.json.stdout).q2 }}",
               "rightValue": "yes",
               "operator": {
                 "type": "string",
@@ -292,25 +292,25 @@
         "options": {}
       },
       "id": "b2000000-0026-4b00-9000-000000000026",
-      "name": "2.6a Q2 Wife given?",
+      "name": "3.9 · 🔀 Q2 Wife given?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        3240,
-        430
+        6280,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.6b"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.10"
       },
       "id": "b2000000-0026-4b00-9000-00000000026b",
-      "name": "2.6b Wife's routines",
+      "name": "3.10 · ↳ Wife's routines",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3400,
-        300
+        6600,
+        760
       ]
     },
     {
@@ -318,51 +318,51 @@
         "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-build-note.py\" glance"
       },
       "id": "a5c00000-0016-4000-8000-000000000000",
-      "name": "2.8 Today at a Glance",
+      "name": "3.11 · Today at a Glance",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3720,
-        430
+        6920,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 2.9"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 3.12"
       },
       "id": "a5c00000-0017-4000-8000-000000000000",
-      "name": "2.9 Self-time report",
+      "name": "3.12 · Self-time report",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3880,
-        430
+        7240,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.1"
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 4.1"
       },
       "id": "a5c00000-0023-4000-8000-000000000000",
-      "name": "5.1 Weekend block review",
+      "name": "4.1 · Weekend block review",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        4740,
-        430
+        7680,
+        560
       ]
     },
     {
       "parameters": {
-        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 7.0"
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-steps.py\" 5.1"
       },
       "id": "a5c00000-0025-4000-8000-000000000000",
-      "name": "7.0 Done",
+      "name": "5.1 · Done",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        5060,
-        430
+        8160,
+        560
       ]
     },
     {
@@ -370,12 +370,12 @@
         "command": "bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-check-note.sh\""
       },
       "id": "a5c00000-0030-4000-8000-000000000000",
-      "name": "1.0 Does the note exist?",
+      "name": "2.1 · Does the note exist?",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1120,
-        300
+        1900,
+        560
       ]
     },
     {
@@ -402,17 +402,17 @@
         "options": {}
       },
       "id": "a5c00000-0031-4000-8000-000000000000",
-      "name": "1.0b Already built?",
+      "name": "2.2 · 🔀 Already built?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1280,
-        300
+        2220,
+        560
       ]
     },
     {
       "parameters": {
-        "content": "# 🌅 Morning Flow — Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here — nothing is hidden inside the Python scripts.\n\n**Phase A questions → note effect:**\n| Question | Answer | Effect |\n|---|---|---|\n| **Q1 Maid (checkbox)** | ✅ ticked | delegated blocks → `(Cook Delegated)` |\n| **Q1 Maid (checkbox)** | ⬜ unticked | headings stay normal |\n| **Q2 Wife's routines** | given | add `## 👩 Wife's Routines` after Goal |\n| **Q2 Wife's routines** | empty | add nothing |\n| **Goal** | any | `## 🎯 Goal for Today` |\n\n✅ ticked/given = the action runs · ⬜ unticked/empty = skipped",
+        "content": "# 🌅 Morning Flow — Day Routine OS (n8n)\n**This canvas IS the flow.** Every stage, question, and yes/no decision is shown here — nothing is hidden inside the Python scripts.\n\n**Phase A questions → note effect:**\n| Question | Answer | Effect |\n|---|---|---|\n| **Q1 Maid (Yes/No radio)** | ✅ Yes | delegated blocks → `(Cook Delegated)` |\n| **Q1 Maid (Yes/No radio)** | ❌ No | headings stay normal |\n| **Q2a Wife stays home / goes outside (2 check marks)** | ticked | state `phaseA_wife_home` · `phaseA_wife_outside` |\n| **Q2b Wife's calendar — where your help is needed?** | given | add `## 👩 Wife's Routines` after Goal |\n| **Q2b Wife's calendar — where your help is needed?** | empty | add nothing |\n| **Goal** | any | `## 🎯 Goal for Today` |\n\n✅ ticked/Yes/given = the action runs · ⬜ unticked/No/empty = skipped\n\n**Symbols:** 🔀 = branch decision · ↳ = branch-only step",
         "height": 340,
         "width": 1100,
         "color": "#24262B"
@@ -422,104 +422,72 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        700
+        240,
+        1100
       ]
     },
     {
       "parameters": {
-        "content": "## 🌅 Stage 0 — Why + Eligibility Gate\n**0 · Why did you start?** — asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n\nThen the eligibility gate:\n- **0.1** Resolve deliverables — scan hubs for `output_pattern` / `base_file`.\n- **0.2** Status board — FOUND/MISSING per OS; delegate missing.\n- **0.3** All gates passed? — ✅ continue · ❌ stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
-        "height": 360,
-        "width": 760,
+        "content": "## 🌅 Stage 1 — Why + Eligibility Gate\n**1.1 · Why did you start?** — asks (zenity) why the machine was turned on; appends the answer to `Idea_OS/startup_whys/YYYY-MM.md` and opens it in Obsidian.\n**1.2 · Syncthing phone check** — waits until the phone (`moto g54 5G`) connects to Syncthing; Skip continues.\n**1.3 · Resolve deliverables** — scan hubs for `output_pattern` / `base_file`.\n**1.4 · Status board** — FOUND/MISSING per OS; delegate missing.\n**1.5 · 🔀 All gates passed?** — ✅ continue · ❌ stop.\n\n**Pass rule:** every wired+active/sustaining OS has a fresh deliverable or base file.",
+        "height": 460,
+        "width": 1560,
         "color": "#2A281C"
       },
       "id": "sticky-stage-0-—-eligibility-gate",
-      "name": "📌 Stage 0 — Eligibility Gate",
+      "name": "📌 Stage 1 — Why + Eligibility Gate",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        100,
-        60
+        240,
+        0
       ]
     },
     {
       "parameters": {
-        "content": "## 📝 Stage 1 — Init & open the note\n- **1.0** Does the note exist? (idempotency check)\n- **1.0b** Already built? — ✅ skip straight to Stage 2 · ❌ copy the 999 template\n- **1.1** Copy `999 Master Routine Template.md` → `Journal_Files/YYYY-MM-DD.md`\n- **1.2** Open the note in Obsidian\n- **1.3** Nudge you to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
-        "height": 440,
-        "width": 780,
+        "content": "## 📝 Stage 2 — Init & open the note\n- **2.1 · Does the note exist?** (idempotency check)\n- **2.2 · 🔀 Already built?** — ✅ skip straight to Stage 3 · ❌ copy the 999 template\n- **2.3 · ↳ Copy 999 template** → `Journal_Files/YYYY-MM-DD.md`\n- **2.4 · ↳ Open the note** in Obsidian\n- **2.5 · ↳ Look at the Day Planner** — nudge to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
+        "height": 460,
+        "width": 1680,
         "color": "#1D2A22"
       },
       "id": "sticky-stage-1-—-init-&-open",
-      "name": "📌 Stage 1 — Init & Open",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1060,
-        60
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## 🗓️ Stage 2 — Schedule the day\n**Phase A — ask first (no file changes):**\n- **2.1** Phase A questions → GUI form: Q1 maid (yes/no), Q2 wife’s routines.\n- **2.2** Today’s one-line goal.\n- **2.2b** Read answers → converts to booleans `q1_yes`, `q2_given`.\n\n**Q1 branch (node 2.2c):**\n- ✅ **yes** → **2.3 Rename delegated blocks** → `(Cook Delegated)`\n- ❌ **no** → skip renaming, jump to **2.4**\n\n**Phase B — apply:**\n- **2.4** Remove weekend blocks (weekday)\n- **2.5** Inject livestate deliverable links\n- **2.6** Inject goal → `## 🎯 Goal for Today`\n\n**Q2 branch (node 2.6a):**\n- ✅ **given** → **2.6b Wife's routines** → `## 👩 Wife's Routines`\n- ❌ **empty** → skip, go to **2.7**\n\n- **2.7** Snapshot `_Planned` · **2.8** Today at a Glance · **2.9** Self-time report",
-        "height": 540,
-        "width": 2020,
-        "color": "#1D2433"
-      },
-      "id": "sticky-stage-2-—-schedule-(phase-a-+-b)",
-      "name": "📌 Stage 2 — Schedule (Phase A + B)",
+      "name": "📌 Stage 2 — Init & Open",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         1900,
-        60
+        0
       ]
     },
     {
       "parameters": {
-        "content": "## (Stage 3 removed)\nSnapshot/diff removed — you edit the note directly.",
-        "height": 600,
-        "width": 260,
-        "color": "#271D33"
+        "content": "## 🗓️ Stage 3 — Schedule the day\n**Phase A — ask first (no file changes):**\n- **3.1 · Phase A questions** → Q1 maid (**Yes / No radio**) · Q2a wife **stays at home / goes outside (2 check marks)** · Q2b wife's calendar — where your help is needed (*ask wife & confirm first*)\n- **3.2 · Today's one-line goal**\n- **3.3 · Read answers** → booleans `q1_yes`, `q2_given`\n\n**Q1 branch (3.4):**\n- ✅ **Yes** → **3.5 · ↳ Rename delegated blocks** → `(Cook Delegated)` → **3.6**\n- ❌ **No** → skip to **3.6**\n\n**Phase B — apply:**\n- **3.6 · Remove weekend blocks (weekday)**\n- **3.7 · Inject livestate deliverable links**\n- **3.8 · Inject goal** → `## 🎯 Goal for Today`\n\n**Q2 branch (3.9):**\n- ✅ **given** → **3.10 · ↳ Wife's routines** → `## 👩 Wife's Routines` → **3.11**\n- ❌ **empty** → skip to **3.11**\n\n- **3.11 · Today at a Glance**\n- **3.12 · Self-time report**",
+        "height": 460,
+        "width": 3900,
+        "color": "#1D2433"
       },
-      "id": "sticky-stage-3-—-manual-validation",
-      "name": "📌 Stage 3 — removed",
+      "id": "sticky-stage-2-—-schedule-(phase-a-+-b)",
+      "name": "📌 Stage 3 — Schedule (Phase A + B)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4000,
-        120
+        3680,
+        0
       ]
     },
     {
       "parameters": {
-        "content": "## (Stage 4 removed)\nTasks OS injection removed from this flow.",
-        "height": 600,
-        "width": 640,
-        "color": "#16302F"
-      },
-      "id": "sticky-stage-4-—-tasks-of-the-day",
-      "name": "📌 Stage 4 — removed",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        4300,
-        120
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## 🌙 Stage 5 — Weekend block\n**5.1** checks today's day:\n- Sat/Sun → **preserve** `## Weekend Routines #liveState/weekend` from the template\n- Mon–Fri → **remove** that heading and everything under it\n\n**7.0** opens the finished daily note in Obsidian.",
-        "height": 600,
-        "width": 420,
+        "content": "## 🌙 Stage 4 — Weekend block\n**4.1 · Weekend block review** — checks today's day:\n- Sat/Sun → **preserve** `## Weekend Routines #liveState/weekend` from the template\n- Mon–Fri → **remove** that heading and everything under it",
+        "height": 460,
+        "width": 380,
         "color": "#331D27"
       },
       "id": "sticky-stage-5-—-weekend-&-finalise",
-      "name": "📌 Stage 5 — Weekend & finalise",
+      "name": "📌 Stage 4 — Weekend block",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4980,
-        120
+        7680,
+        0
       ]
     },
     {
@@ -527,12 +495,181 @@
         "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-syncthing.py\""
       },
       "id": "e60bd3ff-a1a6-4698-a168-958890e7df37",
-      "name": "0.0 · Syncthing phone check",
+      "name": "1.2 · Syncthing phone check",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        360,
-        300
+        600,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-transcribe.py\" ask"
+      },
+      "id": "c8000000-0080-4b00-9000-000000000080",
+      "name": "6.1 · 🎙 Start transcription?",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        8700,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c80_go",
+              "leftValue": "={{ JSON.parse($json.stdout).choice }}",
+              "rightValue": "skip",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c8000000-0081-4b00-9000-000000000081",
+      "name": "6.2 · 🔀 Continue?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        9020,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-transcribe.py\" run"
+      },
+      "id": "c8000000-0082-4b00-9000-000000000082",
+      "name": "6.3 · ⏳ Re-check sync + transcribe",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        9340,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-transcribe.py\" verify"
+      },
+      "id": "c8000000-0083-4b00-9000-000000000083",
+      "name": "6.4 · ✅ Verify notes added",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        9660,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-transcribe.py\" done"
+      },
+      "id": "c8000000-0084-4b00-9000-000000000084",
+      "name": "6.5 · 🎉 Done (notify)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        9980,
+        560
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c8000000-0085-4b00-9000-000000000085",
+      "name": "6.6 · ↳ ⏭ Skipped",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        9340,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🎙 Stage 6 — Voice-note transcription (IdeaNode)\nRuns at the **very end**, after **5.1 · Done** opened the daily note.\n\n**6.1 · 🎙 Start transcription?** asks — *Daily note is ready; adjust/plan manually if you want.*\n- ✅ **Start transcription** → Qwen3-ASR all pending → append each day's Logseq journal `## Voice Notes`\n- 🎙 **Transcribe only** → write `notes/<stem>_qwen.md` only, no append\n- ⏭ **Skip** → stop here\n\n**6.2 · 🔀 Continue?** (choice ≠ skip) — no → **6.6 · ↳ ⏭ Skipped**\n\n**6.3 · ⏳ Re-check sync + transcribe** — re-checks the phone in Syncthing (same check as 1.2, waits if disconnected), then runs `idea_node.sh --json` (full) or `--transcribe --json`; blocks until done.\n**6.4 · ✅ Verify notes added** — `--verify-notes` + `--verify-appended` (full mode).\n**6.5 · 🎉 Done (notify)** — desktop notification with counts + `flow_log` entry.",
+        "height": 460,
+        "width": 1720,
+        "color": "#1E2A3A"
+      },
+      "id": "sticky-stage-8-—-voice-notes",
+      "name": "📌 Stage 6 — Voice-note transcription",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        8660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ✅ Stage 5 — Done\n**5.1 · Done** — opens the finished daily note in Obsidian.",
+        "height": 460,
+        "width": 440,
+        "color": "#2A281C"
+      },
+      "id": "sticky-stage-7-—-done",
+      "name": "📌 Stage 5 — Done",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        8100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning_flow_state.py\" open"
+      },
+      "id": "c7000000-0071-4b00-9000-000000000071",
+      "name": "7.1 · 📄 Open state file",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        10540,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📄 Stage 7 — State file + Projects base\n**7.1 · 📄 Open state file** — opens today's Markdown state\n`Day_Routine_OS/flow_state/YYYY-MM-DD.md` in Obsidian (new tab).\n\n**7.2 · 📊 Open Projects base** — opens `Projects_OS/base_files/PROJECTS_OS_MASTER_PROJECTS.base`\n(All Projects) as the **front-most tab** — the all-projects consciousness check.\n\nRuns at the end of **every** path: gate stop · skip · done.",
+        "height": 460,
+        "width": 840,
+        "color": "#1E2A3A"
+      },
+      "id": "sticky-stage-7-state-file",
+      "name": "📌 Stage 7 — State file + Projects base",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        10480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "DISPLAY=:0 WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus bash \"/home/adityaws/Obsidian/All Things/Agents/Idea_OS/scripts/morning-flow-open-projects.sh\""
+      },
+      "id": "c7000000-0072-4b00-9000-000000000072",
+      "name": "7.2 · 📊 Open Projects base",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        10880,
+        560
       ]
     }
   ],
@@ -541,271 +678,277 @@
       "main": [
         [
           {
-            "node": "0 · Why did you start?",
+            "node": "1.1 · Why did you start?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0.1 Resolve deliverables (report)": {
+    "1.3 · Resolve deliverables (report)": {
       "main": [
         [
           {
-            "node": "0.2 Status board + delegation",
+            "node": "1.4 · Status board + delegation",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0.2 Status board + delegation": {
+    "1.4 · Status board + delegation": {
       "main": [
         [
           {
-            "node": "0.3 All gates passed?",
+            "node": "1.5 · 🔀 All gates passed?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0.3 All gates passed?": {
+    "1.5 · 🔀 All gates passed?": {
       "main": [
         [
           {
-            "node": "1.0 Does the note exist?",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        []
-      ]
-    },
-    "1.1 Copy 999 template": {
-      "main": [
-        [
-          {
-            "node": "1.2 Open the note",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "1.2 Open the note": {
-      "main": [
-        [
-          {
-            "node": "1.3 Look at the Day Planner",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "1.3 Look at the Day Planner": {
-      "main": [
-        [
-          {
-            "node": "2.1 Phase A questions",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.1 Phase A questions": {
-      "main": [
-        [
-          {
-            "node": "2.2 Today's one-line goal",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.2 Today's one-line goal": {
-      "main": [
-        [
-          {
-            "node": "2.2b Read answers",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.3 Rename delegated blocks": {
-      "main": [
-        [
-          {
-            "node": "2.4 Remove weekend blocks (weekday)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.4 Remove weekend blocks (weekday)": {
-      "main": [
-        [
-          {
-            "node": "2.5 Inject livestate links",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.5 Inject livestate links": {
-      "main": [
-        [
-          {
-            "node": "2.6 Inject goal",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.6 Inject goal": {
-      "main": [
-        [
-          {
-            "node": "2.6a Q2 Wife given?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.8 Today at a Glance": {
-      "main": [
-        [
-          {
-            "node": "2.9 Self-time report",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "2.9 Self-time report": {
-      "main": [
-        [
-          {
-            "node": "5.1 Weekend block review",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "5.1 Weekend block review": {
-      "main": [
-        [
-          {
-            "node": "7.0 Done",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "1.0 Does the note exist?": {
-      "main": [
-        [
-          {
-            "node": "1.0b Already built?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "1.0b Already built?": {
-      "main": [
-        [
-          {
-            "node": "2.1 Phase A questions",
+            "node": "2.1 · Does the note exist?",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "1.1 Copy 999 template",
+            "node": "7.1 · 📄 Open state file",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "2.6b Wife's routines": {
+    "2.3 · ↳ Copy 999 template": {
       "main": [
         [
           {
-            "node": "2.8 Today at a Glance",
+            "node": "2.4 · ↳ Open the note",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "2.2b Read answers": {
+    "2.4 · ↳ Open the note": {
       "main": [
         [
           {
-            "node": "2.2c Q1 Maid confirmed?",
+            "node": "2.5 · ↳ Look at the Day Planner",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "2.2c Q1 Maid confirmed?": {
+    "2.5 · ↳ Look at the Day Planner": {
       "main": [
         [
           {
-            "node": "2.3 Rename delegated blocks",
+            "node": "3.1 · Phase A questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.1 · Phase A questions": {
+      "main": [
+        [
+          {
+            "node": "3.2 · Today's one-line goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.2 · Today's one-line goal": {
+      "main": [
+        [
+          {
+            "node": "3.3 · Read answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.5 · ↳ Rename delegated blocks": {
+      "main": [
+        [
+          {
+            "node": "3.6 · Remove weekend blocks (weekday)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.6 · Remove weekend blocks (weekday)": {
+      "main": [
+        [
+          {
+            "node": "3.7 · Inject livestate links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.7 · Inject livestate links": {
+      "main": [
+        [
+          {
+            "node": "3.8 · Inject goal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.8 · Inject goal": {
+      "main": [
+        [
+          {
+            "node": "3.9 · 🔀 Q2 Wife given?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.11 · Today at a Glance": {
+      "main": [
+        [
+          {
+            "node": "3.12 · Self-time report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.12 · Self-time report": {
+      "main": [
+        [
+          {
+            "node": "4.1 · Weekend block review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4.1 · Weekend block review": {
+      "main": [
+        [
+          {
+            "node": "5.1 · Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.1 · Does the note exist?": {
+      "main": [
+        [
+          {
+            "node": "2.2 · 🔀 Already built?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.2 · 🔀 Already built?": {
+      "main": [
+        [
+          {
+            "node": "3.1 · Phase A questions",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "2.4 Remove weekend blocks (weekday)",
+            "node": "2.3 · ↳ Copy 999 template",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "2.6a Q2 Wife given?": {
+    "3.10 · ↳ Wife's routines": {
       "main": [
         [
           {
-            "node": "2.6b Wife's routines",
+            "node": "3.11 · Today at a Glance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.3 · Read answers": {
+      "main": [
+        [
+          {
+            "node": "3.4 · 🔀 Q1 Maid confirmed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.4 · 🔀 Q1 Maid confirmed?": {
+      "main": [
+        [
+          {
+            "node": "3.5 · ↳ Rename delegated blocks",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "2.8 Today at a Glance",
+            "node": "3.6 · Remove weekend blocks (weekday)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0 · Why did you start?": {
+    "3.9 · 🔀 Q2 Wife given?": {
       "main": [
         [
           {
-            "node": "0.0 · Syncthing phone check",
+            "node": "3.10 · ↳ Wife's routines",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "3.11 · Today at a Glance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1.1 · Why did you start?": {
+      "main": [
+        [
+          {
+            "node": "1.2 · Syncthing phone check",
             "type": "main",
             "index": 0
           }
@@ -816,18 +959,113 @@
       "main": [
         [
           {
-            "node": "0 · Why did you start?",
+            "node": "1.1 · Why did you start?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "0.0 · Syncthing phone check": {
+    "1.2 · Syncthing phone check": {
       "main": [
         [
           {
-            "node": "0.1 Resolve deliverables (report)",
+            "node": "1.3 · Resolve deliverables (report)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5.1 · Done": {
+      "main": [
+        [
+          {
+            "node": "6.1 · 🎙 Start transcription?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.1 · 🎙 Start transcription?": {
+      "main": [
+        [
+          {
+            "node": "6.2 · 🔀 Continue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.2 · 🔀 Continue?": {
+      "main": [
+        [
+          {
+            "node": "6.3 · ⏳ Re-check sync + transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "6.6 · ↳ ⏭ Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.3 · ⏳ Re-check sync + transcribe": {
+      "main": [
+        [
+          {
+            "node": "6.4 · ✅ Verify notes added",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.4 · ✅ Verify notes added": {
+      "main": [
+        [
+          {
+            "node": "6.5 · 🎉 Done (notify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.5 · 🎉 Done (notify)": {
+      "main": [
+        [
+          {
+            "node": "7.1 · 📄 Open state file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6.6 · ↳ ⏭ Skipped": {
+      "main": [
+        [
+          {
+            "node": "7.1 · 📄 Open state file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7.1 · 📄 Open state file": {
+      "main": [
+        [
+          {
+            "node": "7.2 · 📊 Open Projects base",
             "type": "main",
             "index": 0
           }
@@ -842,9 +1080,9 @@
   },
   "nodeGroups": [],
   "pinData": {},
-  "versionId": "8f114c10-6431-4a4d-870e-b94189faf5ab",
-  "activeVersionId": "8f114c10-6431-4a4d-870e-b94189faf5ab",
-  "versionCounter": 16,
+  "versionId": "16b46320-5911-4e99-85fc-801396713898",
+  "activeVersionId": "16b46320-5911-4e99-85fc-801396713898",
+  "versionCounter": 25,
   "triggerCount": 1,
   "sourceWorkflowId": null,
   "tags": [],

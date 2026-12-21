@@ -411,13 +411,16 @@ def remote_transcribe(wav: Path, timeout: float = 900) -> str | None:
 
 # ------------------------------------------------------------------- journal I/O
 HEADING_RE = re.compile(r"^#{1,6}\s+\S")
-VOICE_RE = re.compile(r"^##\s+Voice Notes\s*$", re.IGNORECASE)
+# Matches "## Voice Notes" and "## Voice Notes (Qwen3-ASR)" (2026-12-18: model moved to heading)
+VOICE_RE = re.compile(r"^##\s+Voice Notes(\s*\([^)]*\))?\s*$", re.IGNORECASE)
+MODEL_LABEL = "Qwen3-ASR"
 
 
 def build_entry(dt: datetime, dur: float, text: str, audio_name: str) -> list[str]:
     sec = int(round(dur))
     dur_txt = f"{sec // 60}m{sec % 60:02d}s" if sec >= 60 else f"{sec}s"
-    lines = [f"- {dt.strftime('%H:%M')} · {dur_txt} · Qwen3-ASR"]
+    # model name lives once in the heading "## Voice Notes (Qwen3-ASR)" — not per line
+    lines = [f"- {dt.strftime('%H:%M')} · {dur_txt}"]
     for para in text.splitlines() or [""]:
         if para.strip():
             lines.append(f"  {para.strip()}")
@@ -486,7 +489,7 @@ def append_to_journal(day: str, entry: list[str], audio_name: str) -> tuple[str,
     if h_idx is None:
         if lines:
             lines.append("")
-        lines += ["## Voice Notes", ""]
+        lines += [f"## Voice Notes ({MODEL_LABEL})", ""]
         insert_at = len(lines)
     else:
         end = len(lines)
