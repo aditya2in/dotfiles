@@ -444,7 +444,7 @@
     },
     {
       "parameters": {
-        "content": "## 📝 Stage 2 — Init & open the note\n- **2.1 · Does the note exist?** (idempotency check)\n- **2.2 · 🔀 Already built?** — ✅ skip straight to Stage 3 · ❌ copy the 999 template\n- **2.3 · ↳ Copy 999 template** → `Journal_Files/YYYY-MM-DD.md`\n- **2.4 · ↳ Open the note** in Obsidian\n- **2.5 · ↳ Look at the Day Planner** — nudge to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
+        "content": "## 📝 Stage 2 — Init & open the note\n- **2.1 · Does the note exist?** (idempotency check)\n- **2.2 · 🔀 Already built?** — ✅ skip straight to Stage 3 · ❌ copy the 999 template\n- **2.3 · ↳ Copy 999 template** → `Journal_Files/Daily Journal/YYYY-MM-DD.md`\n- **2.4 · ↳ Open the note** in Obsidian\n- **2.5 · ↳ Look at the Day Planner** — nudge to open the Day Planner panel\n\nNo note is overwritten if it already exists.",
         "height": 460,
         "width": 1680,
         "color": "#1D2A22"
