@@ -177,6 +177,15 @@ Omarchy v4 uses a modern **Lua-based Hyprland configuration system**. All user s
 - `input.lua` — Keyboard, mouse, touchpad settings
 - `hyprland.lua` — Master bootstrap and loader
 
+## 🗄️ Obsolete Configuration Files — NEVER Delete, Postfix `.obsolete` (2026-12-27)
+**NEVER delete any configuration file** — not obsolete, not unused, not legacy, not "useless".
+When a config file is obsolete (e.g. legacy `.conf` ignored by Omarchy v4):
+1. Rename it with the **`.obsolete` postfix** (`hyprland.conf` → `hyprland.conf.obsolete`).
+2. Leave its contents untouched.
+3. Update any symlink to point at the renamed file (e.g. in `~/.config/hypr/` → `~/DOTfiles/...`).
+Applies to every config in `~/DOTfiles` and `~/.config`. Live files used by other tools (`hypridle.conf`, `hyprlock.conf`, `hyprsunset.conf`, `xdph.conf`) are NOT obsolete — never rename those.
+If asked to remove a configuration, rename it `.obsolete` instead of deleting.
+
 ## Key Config Paths
 - Hyprland user Lua configs: `~/.config/hypr/*.lua` (symlinked to `~/DOTfiles/hyprland All/.config/hypr/`)
 - Omarchy defaults: `/usr/share/omarchy/default/hypr/` (read-only, do not edit)
